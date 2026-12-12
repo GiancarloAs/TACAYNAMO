@@ -582,6 +582,10 @@ td.s{font-size:13px;color:var(--soft);width:24%}
 .prog{flex:1;height:10px;border-radius:99px;background:#F1DAB640;position:relative}
 .prog i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--oro);width:0}
 .prog b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--fucsia);border:3px solid #fff;left:0}
+.hunger{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#0D4633e6;border:1.5px solid var(--oro);border-radius:99px;padding:4px 12px 4px 14px;font-size:13px;font-weight:700;pointer-events:none}
+.hunger[hidden]{display:none}
+.hunger i{width:110px;height:8px;border-radius:99px;background:#F1DAB640;overflow:hidden}
+.hunger b{display:block;height:100%;width:100%;background:var(--oro)}
 .dust{font-weight:700;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .dust::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(#FFE58A,#D1951F);box-shadow:0 0 8px #FFD24D}
 .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#0D4633d9;transition:opacity .3s}
@@ -603,7 +607,7 @@ td.s{font-size:13px;color:var(--soft);width:24%}
   <div class="wrap">
     <div class="intro rv">
       <div><span class="lvl">Nivel 1</span><h2>Cruza el mar con Tacaynamo</h2></div>
-      <p>Guía el caballito de totora de una isla a otra. Esquiva las olas, las rocas y los palos a la deriva, y recoge los polvos amarillos de la ofrenda. Tuki y Pipo viajan contigo.</p>
+      <p>Guía el caballito de totora de una isla a otra. Esquiva las olas, las rocas, los palos a la deriva y los tiburones. Recoge los polvos amarillos de la ofrenda y, cuando a Tacaynamo le dé hambre, pesca un pez para seguir el viaje. Tuki y Pipo viajan contigo.</p>
     </div>
     <div class="stage rv" id="stage">
       <canvas id="cv" aria-label="Minijuego: un caballito de totora visto desde arriba esquiva olas y rocas" role="img"></canvas>
@@ -612,10 +616,11 @@ td.s{font-size:13px;color:var(--soft);width:24%}
         <div class="prog"><i id="pbar"></i><b id="pdot"></b></div>
         <div class="dust" id="dust">0</div>
       </div>
+      <div class="hunger" id="hunger" hidden aria-hidden="true"><span>Hambre</span><i><b id="hbar"></b></i></div>
       <div class="ov" id="ov">
         <div class="card">
           <h3 id="ovt">¡Pasito a pasito, la luna nos guía!</h3>
-          <p id="ovp">Lleva a Tacaynamo, Tuki y Pipo hasta la tierra nueva. Tienes tres vidas.</p>
+          <p id="ovp">Lleva a Tacaynamo, Tuki y Pipo hasta la tierra nueva. Cuidado con los tiburones, y cuando le dé hambre, pasa sobre un pez naranja para pescar. Tienes tres vidas.</p>
           <div class="keys" id="ovk"><span>Flechas o A y D para moverte</span><span>En celular, desliza el dedo</span></div>
           <button id="ovb">Zarpar</button>
         </div>
@@ -704,6 +709,7 @@ dialog::backdrop{background:#04150fe6}
   /* Minijuego: el caballito de totora */
   const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
   const ov=document.getElementById('ov'), ovt=document.getElementById('ovt'), ovp=document.getElementById('ovp'), ovk=document.getElementById('ovk'), ovb=document.getElementById('ovb');
+  const hungerEl=document.getElementById('hunger'), hbar=document.getElementById('hbar');
   const livesEl=document.getElementById('lives'), pbar=document.getElementById('pbar'), pdot=document.getElementById('pdot'), dustEl=document.getElementById('dust');
   const GOAL=5200, MAXL=3;
   let W=0,H=0,dpr=1, state='ready', last=0, t=0;
@@ -724,13 +730,14 @@ dialog::backdrop{background:#04150fe6}
   const ro=new ResizeObserver(size); ro.observe(cv);
 
   function reset(){
-    g={bx:W/2,by:H*.74,vx:0,tilt:0,dist:0,v:150,lives:MAXL,dust:0,inv:0,obs:[],wake:[],pops:[],next:300,dock:0,tx:null,shake:0};
+    g={bx:W/2,by:H*.74,vx:0,tilt:0,dist:0,v:150,lives:MAXL,dust:0,inv:0,obs:[],wake:[],pops:[],next:300,dock:0,tx:null,shake:0,fish:[],nets:[],hungry:false,fed:false,hunger:1,hungerAt:GOAL*.26,caught:0,banner:null,fishT:0};
     hud();
   }
   function hud(){
     livesEl.innerHTML=Array.from({length:MAXL},(_,i)=>i<g.lives?heart:heartOff).join('');
     const p=Math.min(g.dist/GOAL,1); pbar.style.width=(p*100)+'%'; pdot.style.left=(p*100)+'%';
     dustEl.textContent=g.dust;
+    hungerEl.hidden=!g.hungry; hbar.style.width=(g.hunger*100)+'%'; hbar.style.background=g.hunger<.35?'#F72F53':'#D1951F';
   }
 
   /* Aparición de obstáculos */
@@ -744,9 +751,12 @@ dialog::backdrop{background:#04150fe6}
     }else{
       const L=rnd(54,84);g.obs.push({k:'log',x:rnd(m+L/2,W-m-L/2),y:-30,L,dir:Math.random()<.5?-1:1,sp:rnd(12,30),a:rnd(-.35,.35)});
     }
+    if(p>.2&&Math.random()<.2+p*.15){const fromL=Math.random()<.5;g.obs.push({k:'shark',x:fromL?20:W-20,y:-50,vx:0,sp:55+p*45,ph:rnd(0,6)});pop('¡Tiburón!',fromL?70:W-70,110,'#FF8FA3');}
+    if(g.hungry&&Math.random()<.7) spawnFish();
     if(Math.random()<.6) g.obs.push({k:'dust',x:rnd(m,W-m),y:-rnd(80,140),r:10});
   }
 
+  function spawnFish(){g.obs.push({k:'fishc',x:rnd(40,W-40),y:-rnd(30,90),a:rnd(0,6.28),ph:rnd(0,6)});}
   /* Choques: tres círculos a lo largo del caballito */
   function boatCircles(){return [[g.bx,g.by-30],[g.bx,g.by],[g.bx,g.by+30]];}
   function segDist(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy;let u=l?((px-x1)*dx+(py-y1)*dy)/l:0;u=Math.max(0,Math.min(1,u));const qx=x1+u*dx-px,qy=y1+u*dy-py;return Math.sqrt(qx*qx+qy*qy);}
@@ -755,6 +765,8 @@ dialog::backdrop{background:#04150fe6}
     for(const [cx,cy] of cs){
       if(o.k==='rock'&&Math.hypot(cx-o.x,cy-o.y)<o.r*.85+br) return true;
       if(o.k==='dust'&&Math.hypot(cx-o.x,cy-o.y)<o.r+br+4) return true;
+      if(o.k==='fishc'&&Math.hypot(cx-o.x,cy-o.y)<br+16) return true;
+      if(o.k==='shark'&&Math.hypot(cx-o.x,cy-o.y)<br+17) return true;
       if(o.k==='wave'&&segDist(cx,cy,o.x-o.w/2,o.y,o.x+o.w/2,o.y)<br+7) return true;
       if(o.k==='log'){const c=Math.cos(o.a)*o.L/2,s=Math.sin(o.a)*o.L/2;if(segDist(cx,cy,o.x-c,o.y-s,o.x+c,o.y+s)<br+6) return true;}
     }
@@ -783,21 +795,43 @@ dialog::backdrop{background:#04150fe6}
       g.tilt+=((g.vx/300)*.22-g.tilt)*Math.min(1,dt*10);
     }
     g.dist+=g.v*dt;
+    /* hambre: Tacaynamo tiene que pescar al menos una vez */
+    if(state==='play'&&!g.fed&&!g.hungry&&g.dist>g.hungerAt){g.hungry=true;g.hunger=1;g.banner={txt:'¡Tacaynamo tiene hambre! Pasa sobre un pez para pescar',life:3.5};spawnFish();}
+    if(state==='play'&&g.hungry){
+      g.hunger-=dt/15;
+      g.fishT-=dt; if(g.fishT<=0&&!g.obs.some(o=>o.k==='fishc'&&o.y<H*.5)){spawnFish();g.fishT=1.6;}
+      if(g.hunger<=0){g.hunger=1;g.lives--;g.shake=.3;pop('¡Qué hambre!',g.bx,g.by-60,'#FFD24D');if(g.lives<=0){state='over';show('over');}}
+    }
+    if(!g.fed&&g.dist>GOAL-H){g.dist=GOAL-H;}
+    /* peces de fondo */
+    if(Math.random()<dt*1.4){const d=Math.random()<.5?1:-1;g.fish.push({x:d>0?-20:W+20,y:rnd(40,H*.8),a:d>0?rnd(-.4,.4):Math.PI+rnd(-.4,.4),sp:rnd(30,70),s:rnd(.7,1.3),c:['#0F5E86','#156E95','#0B4F73'][Math.floor(rnd(0,3))],ph:rnd(0,6)});}
+    for(const f of g.fish){f.x+=Math.cos(f.a)*f.sp*dt;f.y+=Math.sin(f.a)*f.sp*dt+g.v*dt*.6;f.ph+=dt*9;}
+    g.fish=g.fish.filter(f=>f.x>-40&&f.x<W+40&&f.y<H+40);
+    for(const n of g.nets){n.life-=dt*1.4;n.r+=dt*60;}
+    g.nets=g.nets.filter(n=>n.life>0);
+    if(g.banner){g.banner.life-=dt;if(g.banner.life<=0)g.banner=null;}
     while(g.dist>=g.next&&g.dist<GOAL-H*.9){spawn();g.next+=rnd(150,230)*(1-p*.3);}
     for(const o of g.obs){
       o.y+=g.v*dt;
       if(o.k==='wave'){o.x+=o.dir*o.sp*dt;if(o.x<o.w/2){o.x=o.w/2;o.dir=1;}if(o.x>W-o.w/2){o.x=W-o.w/2;o.dir=-1;}o.ph+=dt*3;}
+      if(o.k==='fishc'){o.ph+=dt*8;o.a+=Math.sin(o.ph*.3)*dt;o.x+=Math.cos(o.a)*25*dt;o.y+=Math.sin(o.a)*25*dt;if(o.x<30||o.x>W-30)o.a=Math.PI-o.a;}
+      if(o.k==='shark'){const dx=g.bx-o.x;o.vx+=(Math.sign(dx)*Math.min(Math.abs(dx),120)/120*o.sp-o.vx)*Math.min(1,dt*2);o.x+=o.vx*dt;o.y+=g.v*dt+25*dt;o.ph+=dt*6;}
       if(o.k==='log'){o.x+=o.dir*o.sp*dt;o.a+=dt*.15*o.dir;if(o.x<o.L/2||o.x>W-o.L/2)o.dir*=-1;}
       if(state==='play'&&!o.done&&hits(o)){
         if(o.k==='dust'){o.done=true;g.dust++;pop('+1',o.x,o.y,'#FFD24D');}
+        else if(o.k==='fishc'){
+          o.done=true;g.nets.push({x:o.x,y:o.y,r:10,life:1});g.caught++;
+          if(g.hungry){g.hungry=false;g.fed=true;const extra=g.lives<MAXL;if(extra)g.lives++;pop(extra?'¡Ñam! +1 vida':'¡Ñam!',o.x,o.y-20,'#FFD24D');g.banner={txt:'¡Buena pesca! Tuki y Pipo también comieron',life:2.6};}
+          else pop('¡Pescado!',o.x,o.y-20,'#fff');
+        }
         else if(g.inv<=0){
           o.done=true;g.lives--;g.inv=1.5;g.shake=.35;
-          pop(o.k==='wave'?'¡SPLASH!':'¡GUAU!',g.bx,g.by-60,'#fff');
+          pop(o.k==='wave'?'¡SPLASH!':o.k==='shark'?'¡ÑACK!':'¡GUAU!',g.bx,g.by-60,'#fff');
           if(g.lives<=0){state='over';show('over');}
         }
       }
     }
-    g.obs=g.obs.filter(o=>o.y<H+80&&!(o.k==='dust'&&o.done));
+    g.obs=g.obs.filter(o=>o.y<H+80&&!((o.k==='dust'||o.k==='fishc')&&o.done));
     g.inv=Math.max(0,g.inv-dt); g.shake=Math.max(0,g.shake-dt);
     /* estela */
     if(Math.random()<dt*24) g.wake.push({x:g.bx+rnd(-6,6),y:g.by+50,r:rnd(4,8),life:1});
@@ -881,6 +915,38 @@ dialog::backdrop{background:#04150fe6}
     ctx.fillStyle='#fff';for(let i=0;i<4;i++){const a=t*2+i*1.57;blob(Math.cos(a)*o.r*1.6,Math.sin(a)*o.r*1.6,1.6,'#fff');}
     ctx.restore();
   }
+  function fishShape(x,y,a,s,col,ph,alpha){
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(s,s);ctx.globalAlpha=alpha;ctx.fillStyle=col;
+    ctx.beginPath();ctx.ellipse(0,0,11,4.5,0,0,7);ctx.fill();
+    const tw=Math.sin(ph)*3;ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-17,-5+tw);ctx.lineTo(-17,5+tw);ctx.closePath();ctx.fill();
+    ctx.restore();ctx.globalAlpha=1;
+  }
+  function fishc(o){
+    ctx.save();
+    ctx.strokeStyle=`rgba(255,255,255,${.5+.3*Math.sin(o.ph)})`;ctx.lineWidth=2;
+    for(let i=0;i<2;i++){const rr=14+((t*22+i*12)%26);ctx.globalAlpha=1-((t*22+i*12)%26)/26;ctx.beginPath();ctx.arc(o.x,o.y,rr,0,7);ctx.stroke();}
+    ctx.restore();
+    fishShape(o.x+2,o.y+3,o.a,1.5,'rgba(10,50,80,.35)',o.ph,1);
+    fishShape(o.x,o.y,o.a,1.5,'#F28C38',o.ph,1);
+    ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.a);ctx.scale(1.5,1.5);
+    ctx.fillStyle='#FFD08A';ctx.beginPath();ctx.ellipse(1,1.5,7,2,0,0,7);ctx.fill();
+    ctx.fillStyle='#2A1609';ctx.beginPath();ctx.arc(6.5,-1,1.1,0,7);ctx.fill();
+    ctx.restore();
+    if(g.hungry){ctx.fillStyle='#FFD24D';ctx.font='800 14px Poppins, sans-serif';ctx.textAlign='center';ctx.fillText('▼',o.x,o.y-24+Math.sin(t*6)*3);}
+  }
+  function shark(o){
+    const head=Math.atan2(25,o.vx);
+    ctx.save();ctx.translate(o.x,o.y);ctx.rotate(head-Math.PI/2);ctx.scale(1.25,1.25);
+    ctx.fillStyle='rgba(12,40,64,.5)';
+    ctx.beginPath();ctx.moveTo(0,34);ctx.bezierCurveTo(14,20,14,-14,4,-34);ctx.lineTo(10,-46+Math.sin(o.ph)*4);ctx.lineTo(0,-38);ctx.lineTo(-10,-46-Math.sin(o.ph)*4);ctx.lineTo(-4,-34);ctx.bezierCurveTo(-14,-14,-14,20,0,34);ctx.fill();
+    ctx.beginPath();ctx.moveTo(8,4);ctx.lineTo(26,-8);ctx.lineTo(10,-6);ctx.fill();ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(-26,-8);ctx.lineTo(-10,-6);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2.5;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(-3,6);ctx.quadraticCurveTo(-12,-8,-18,-22);ctx.moveTo(3,6);ctx.quadraticCurveTo(12,-8,18,-22);ctx.stroke();
+    ctx.fillStyle='#4E5A66';ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(5,-6);ctx.lineTo(0,-10);ctx.lineTo(-5,-6);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#7B8794';ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(2,-4);ctx.lineTo(0,-10);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arc(x+w-r,y+r,r,-1.571,0);ctx.lineTo(x+w,y+h-r);ctx.arc(x+w-r,y+h-r,r,0,1.571);ctx.lineTo(x+r,y+h);ctx.arc(x+r,y+h-r,r,1.571,3.142);ctx.lineTo(x,y+r);ctx.arc(x+r,y+r,r,3.142,4.712);ctx.closePath();}
   function dog(x,y,body,ang,wag){
     ctx.save();ctx.translate(x,y);ctx.rotate(ang);
     ctx.strokeStyle=body;ctx.lineWidth=3;ctx.lineCap='round';
@@ -933,13 +999,30 @@ dialog::backdrop{background:#04150fe6}
     if(!W) return;
     sea();
     if(!g.obs){reset();}
+    for(const f of g.fish) fishShape(f.x,f.y,f.a,f.s,f.c,f.ph,.55);
     const so=g.by+92+g.dist; if(so<H+140) island(W/2,so,Math.min(W*.42,190),54,false);
     const dy=g.by-110-(GOAL-g.dist); if(dy>-160) island(W/2,dy,Math.min(W*.45,210),70,true);
     for(const w of g.wake){ctx.fillStyle=`rgba(255,255,255,${w.life*.35})`;ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,7);ctx.fill();}
-    for(const o of g.obs){if(o.k==='dust')dust(o);else if(o.k==='rock')rock(o);else if(o.k==='log')log(o);}
+    for(const o of g.obs){if(o.k==='dust')dust(o);else if(o.k==='fishc')fishc(o);else if(o.k==='rock')rock(o);else if(o.k==='log')log(o);}
+    for(const o of g.obs){if(o.k==='shark')shark(o);}
     for(const o of g.obs){if(o.k==='wave')wave(o);}
     boat();
+    for(const n of g.nets){ctx.save();ctx.globalAlpha=n.life;ctx.strokeStyle='#F1DAB6';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,7);ctx.stroke();for(let i=0;i<8;i++){const a=i*.785;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(n.x+Math.cos(a)*n.r,n.y+Math.sin(a)*n.r);ctx.stroke();}ctx.restore();}
+    bannerDraw();
     for(const q of g.pops){ctx.save();ctx.globalAlpha=Math.max(0,q.life);ctx.font='800 22px Poppins, sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2A1609';ctx.strokeText(q.txt,q.x,q.y);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,q.y);ctx.restore();}
+  }
+  function bannerDraw(){
+    if(!g.banner) return;
+    ctx.save();ctx.globalAlpha=Math.min(1,g.banner.life*2);
+    ctx.font='700 15px Poppins, sans-serif';
+    let lines=[g.banner.txt];
+    if(ctx.measureText(g.banner.txt).width>W-70){const ws=g.banner.txt.split(' '),h=Math.ceil(ws.length/2);lines=[ws.slice(0,h).join(' '),ws.slice(h).join(' ')];}
+    const tw=Math.max(...lines.map(l=>ctx.measureText(l).width));
+    const bw=Math.min(tw+36,W-24),bh=lines.length*20+20,bx=(W-bw)/2,by=88;
+    ctx.fillStyle='rgba(13,70,51,.94)';rr(bx,by,bw,bh,18);ctx.fill();ctx.strokeStyle='#D1951F';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+    lines.forEach((l,i)=>ctx.fillText(l,W/2,by+20+i*20,W-50));
+    ctx.restore();
   }
   function loop(ts){
     const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
@@ -949,7 +1032,7 @@ dialog::backdrop{background:#04150fe6}
   function show(kind){
     ov.hidden=false;ovk.hidden=true;
     if(kind==='over'){ovt.textContent='¡Las olas ganaron esta vez!';ovp.textContent=`Recorriste el ${Math.round(g.dist/GOAL*100)} % del camino y juntaste ${g.dust} polvos amarillos. Tuki y Pipo quieren intentarlo otra vez.`;ovb.textContent='Intentar de nuevo';}
-    if(kind==='win'){ovt.textContent='¡Llegaste a la tierra nueva!';ovp.textContent=`Tacaynamo, Tuki y Pipo cruzaron el mar con ${g.lives} ${g.lives===1?'vida':'vidas'} y ${g.dust} polvos amarillos para la ofrenda.`;ovb.textContent='Jugar otra vez';}
+    if(kind==='win'){ovt.textContent='¡Llegaste a la tierra nueva!';ovp.textContent=`Tacaynamo, Tuki y Pipo cruzaron el mar con ${g.lives} ${g.lives===1?'vida':'vidas'} y ${g.dust} polvos amarillos para la ofrenda. Pescaron ${g.caught} ${g.caught===1?'pez':'peces'} en el camino.`;ovb.textContent='Jugar otra vez';}
   }
   function start(){reset();state='play';ov.hidden=true;stage.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});last=performance.now();requestAnimationFrame(loop);cv.focus?.();}
   ovb.addEventListener('click',()=>state==='pause'?resume():start());
