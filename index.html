@@ -25,8 +25,13 @@ a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 :focus-visible{outline:3px solid var(--fucsia);outline-offset:3px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero .rv{animation:up .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);transition:none;opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -49,6 +54,7 @@ img{max-width:100%;height:auto;display:block}
       <a href="#escenas">Escenas</a>
       <a href="#historia">Lo histórico</a>
       <a href="#rescatar">Para rescatar</a>
+      <a href="#juego">Minijuego</a>
     </nav>
   </div>
 </header>
@@ -79,12 +85,12 @@ img{max-width:100%;height:auto;display:block}
   <img class="bird b2" src="img/motivo-caballito.png" alt="">
   <div class="wrap">
     <div>
-      <h1><small>Una historieta de Katikil Estudio</small>La leyenda de Tacaynamo, escena por escena</h1>
-      <p class="lead">El joven que cruzó el mar, se ganó la confianza de un pueblo y, según la leyenda, fundó Chan Chan. Aquí verás cada página de la historieta, cómo la adaptamos para niñas y niños de 6 a 9 años y qué datos de la cultura chimú puedes comprobar.</p>
-      <div class="btns"><a class="btn a" href="#escenas">Ver las 17 escenas</a><a class="btn b" href="#historia">Lo que es historia</a></div>
-      <div class="facts"><div><b>17</b>escenas ilustradas</div><div><b>1604</b>año de la crónica</div><div><b>4</b>sellos de procedencia</div></div>
+      <h1 class="rv"><small>Una historieta de Katikil Estudio</small>La leyenda de Tacaynamo, escena por escena</h1>
+      <p class="lead rv" style="--d:.12s">El joven que cruzó el mar, se ganó la confianza de un pueblo y, según la leyenda, fundó Chan Chan. Aquí verás cada página de la historieta, cómo la adaptamos para niñas y niños de 6 a 9 años y qué datos de la cultura chimú puedes comprobar.</p>
+      <div class="btns rv" style="--d:.22s"><a class="btn a" href="#escenas">Ver las 17 escenas</a><a class="btn b" href="#historia">Lo que es historia</a></div>
+      <div class="facts rv" style="--d:.3s"><div><b>17</b>escenas ilustradas</div><div><b>1604</b>año de la crónica</div><div><b>4</b>sellos de procedencia</div></div>
     </div>
-    <div class="cover">
+    <div class="cover rv" style="--d:.15s">
       <img src="img/pag-01.jpg" width="1241" height="877" alt="Portada: Tacaynamo con su capa roja y sus dos perros en una playa, con Chan Chan y una balsa al fondo. Título: La leyenda de Tacaynamo, el fundador de Chan Chan.">
       <div class="age">6–9<span>años</span></div>
     </div>
@@ -105,15 +111,15 @@ img{max-width:100%;height:auto;display:block}
 @media(max-width:480px){.slist{grid-template-columns:1fr}.seal,.seal+.seal{padding-left:0;border-right:0}}
 </style>
 <section class="sellos wrap" id="sellos">
-  <div class="intro">
+  <div class="intro rv">
     <h2>Cada página lleva un sello que dice de dónde viene</h2>
     <p>La historieta mezcla tres cosas: lo que cuenta la tradición, lo que imaginamos y lo que dicen los historiadores. Para que nadie las confunda, cada viñeta lleva uno de estos cuatro sellos. En la sección de escenas puedes usarlos como filtro.</p>
   </div>
   <div class="slist">
-    <div class="seal"><img src="img/sello-leyenda.png" width="64" height="64" alt=""><h3>Leyenda</h3><p>Lo que cuenta la tradición, recogida en una crónica de 1604 escrita en Trujillo por un autor desconocido.</p></div>
-    <div class="seal"><img src="img/sello-adaptado.png" width="64" height="64" alt=""><h3>Adaptado</h3><p>Parte de un dato real, pero lo cuenta de forma sencilla para que lo entiendan niñas y niños de 6 a 9 años.</p></div>
-    <div class="seal"><img src="img/sello-creado.png" width="64" height="64" alt=""><h3>Creado por nosotros</h3><p>Fruto de la imaginación del equipo, para contar mejor la historia y hacerla más divertida.</p></div>
-    <div class="seal"><img src="img/sello-historico.png" width="64" height="64" alt=""><h3>Hecho histórico</h3><p>Datos reales que encontramos en las fuentes de historia y arqueología, con su referencia al pie.</p></div>
+    <div class="seal rv" style="--d:0.0s"><img src="img/sello-leyenda.png" width="64" height="64" alt=""><h3>Leyenda</h3><p>Lo que cuenta la tradición, recogida en una crónica de 1604 escrita en Trujillo por un autor desconocido.</p></div>
+    <div class="seal rv" style="--d:0.1s"><img src="img/sello-adaptado.png" width="64" height="64" alt=""><h3>Adaptado</h3><p>Parte de un dato real, pero lo cuenta de forma sencilla para que lo entiendan niñas y niños de 6 a 9 años.</p></div>
+    <div class="seal rv" style="--d:0.2s"><img src="img/sello-creado.png" width="64" height="64" alt=""><h3>Creado por nosotros</h3><p>Fruto de la imaginación del equipo, para contar mejor la historia y hacerla más divertida.</p></div>
+    <div class="seal rv" style="--d:0.3s"><img src="img/sello-historico.png" width="64" height="64" alt=""><h3>Hecho histórico</h3><p>Datos reales que encontramos en las fuentes de historia y arqueología, con su referencia al pie.</p></div>
   </div>
 </section>
 
@@ -136,7 +142,7 @@ img{max-width:100%;height:auto;display:block}
 </style>
 <section class="cron" id="cronica">
   <div class="wrap">
-    <div>
+    <div class="rv">
       <h2 style="margin-bottom:26px">Lo que dice la crónica de 1604</h2>
       <blockquote>«No se sabe de adonde huviese venido este…»<cite>Crónica anónima de Trujillo, 1604 (ortografía original)</cite></blockquote>
       <p>Casi todo lo que sabemos de Tacaynamo viene de un solo documento: una crónica anónima escrita en Trujillo en 1604, que el historiador Rubén Vargas Ugarte publicó como «Relación de Taycanamo». Cuenta que llegó por mar en una balsa de palos, que dijo haber sido enviado a gobernar desde la otra parte del mar, que usaba polvos amarillos en sus ceremonias y vestía paños de algodón, y que su hijo Guacricur lo sucedió.</p>
@@ -145,14 +151,14 @@ img{max-width:100%;height:auto;display:block}
     <div>
       <h3 style="font-size:22px;margin-bottom:18px">Una línea de tiempo para ubicarse</h3>
       <ol class="tl">
-        <li><time>c. 900</time><div><b>Surge Chimor en el valle de Moche</b><span>La cultura chimú crece sobre la herencia mochica.</span></div></li>
-        <li class="on"><time>s. XIV</time><div><b>Tacaynamo, según la leyenda</b><span>Se le atribuye la fundación de la dinastía y de Chan Chan. Las fechas son estimadas.</span></div></li>
-        <li><time>c. 1375</time><div><b>Chimor se expande al norte</b><span>Bajo Ñancenpinco conquista la región de Lambayeque.</span></div></li>
-        <li><time>c. 1470</time><div><b>Conquista inca</b><span>Túpac Yupanqui vence a Minchançaman, último señor independiente.</span></div></li>
-        <li class="on"><time>1604</time><div><b>Se escribe la crónica anónima</b><span>Recoge la tradición de Tacaynamo en Trujillo.</span></div></li>
-        <li><time>1986</time><div><b>Chan Chan, Patrimonio Mundial</b><span>La UNESCO la inscribe el 28 de noviembre.</span></div></li>
-        <li><time>2001</time><div><b>El perro sin pelo, patrimonio</b><span>Reconocido como Patrimonio Cultural de la Nación.</span></div></li>
-        <li class="on"><time>2026</time><div><b>Katikil Estudio publica la historieta</b><span>Proyecto editorial para niñas y niños de 6 a 9 años.</span></div></li>
+        <li class="rv" style="--d:0.00s"><time>c. 900</time><div><b>Surge Chimor en el valle de Moche</b><span>La cultura chimú crece sobre la herencia mochica.</span></div></li>
+        <li class="on rv" style="--d:0.07s"><time>s. XIV</time><div><b>Tacaynamo, según la leyenda</b><span>Se le atribuye la fundación de la dinastía y de Chan Chan. Las fechas son estimadas.</span></div></li>
+        <li class="rv" style="--d:0.14s"><time>c. 1375</time><div><b>Chimor se expande al norte</b><span>Bajo Ñancenpinco conquista la región de Lambayeque.</span></div></li>
+        <li class="rv" style="--d:0.21s"><time>c. 1470</time><div><b>Conquista inca</b><span>Túpac Yupanqui vence a Minchançaman, último señor independiente.</span></div></li>
+        <li class="on rv" style="--d:0.28s"><time>1604</time><div><b>Se escribe la crónica anónima</b><span>Recoge la tradición de Tacaynamo en Trujillo.</span></div></li>
+        <li class="rv" style="--d:0.35s"><time>1986</time><div><b>Chan Chan, Patrimonio Mundial</b><span>La UNESCO la inscribe el 28 de noviembre.</span></div></li>
+        <li class="rv" style="--d:0.42s"><time>2001</time><div><b>El perro sin pelo, patrimonio</b><span>Reconocido como Patrimonio Cultural de la Nación.</span></div></li>
+        <li class="on rv" style="--d:0.49s"><time>2026</time><div><b>Katikil Estudio publica la historieta</b><span>Proyecto editorial para niñas y niños de 6 a 9 años.</span></div></li>
       </ol>
     </div>
   </div>
@@ -160,7 +166,8 @@ img{max-width:100%;height:auto;display:block}
 
 <style>
 .escenas{padding-block:clamp(56px,8vw,96px) 40px}
-.escenas .intro{max-width:760px;margin-bottom:28px}
+.escenas .intro{margin-bottom:28px}
+.escenas .intro>*{max-width:760px}
 .escenas .intro p{color:var(--soft);font-size:17px;margin-top:16px}
 .acts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:4px}
 .acts b{color:var(--ink)}
@@ -198,7 +205,7 @@ img{max-width:100%;height:auto;display:block}
 @media(max-width:860px){.scene{grid-template-columns:1fr}.scene:nth-of-type(even) .pic{order:0}.pic{position:static}}
 </style>
 <section class="escenas" id="escenas">
-  <div class="wrap intro">
+  <div class="wrap intro rv">
     <h2>Las 17 escenas, una por una</h2>
     <p>Para cada página: qué pasa, cómo se adaptó y, cuando hay un dato real detrás, lo que dicen las fuentes. Al final de cada una dejamos una pregunta para leer en familia o en el aula. Toca la imagen para verla en grande.</p>
     <div class="acts"><span><b>Acto 1, págs. 1 a 5:</b> el viaje y la llegada</span><span><b>Acto 2, págs. 6 a 10:</b> trabajar juntos</span><span><b>Acto 3, págs. 11 a 17:</b> Chan Chan y el paso del tiempo</span></div>
@@ -215,10 +222,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
   <div class="wrap scenes" id="scenes">
 <article class="scene" id="p1" data-seals="leyenda creado">
-  <button class="pic" data-i="0" aria-label="Ampliar la página 1">
+  <button class="pic rv" data-i="0" aria-label="Ampliar la página 1">
     <img src="img/pag-03.jpg" width="1241" height="877" loading="lazy" alt="Página 1 de la historieta: Una tierra al otro lado del mar">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">1</span><div class="seals"><img src="img/sello-leyenda.png" width="34" height="34" alt="Leyenda" title="Leyenda"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>Una tierra al otro lado del mar</h3>
     <p class="que">En una playa al atardecer, Tacaynamo mira el mar junto a sus perros Tuki y Pipo. La balsa ya está lista para zarpar.</p>
@@ -228,10 +235,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p2" data-seals="adaptado creado">
-  <button class="pic" data-i="1" aria-label="Ampliar la página 2">
+  <button class="pic rv" data-i="1" aria-label="Ampliar la página 2">
     <img src="img/pag-04.jpg" width="1241" height="877" loading="lazy" alt="Página 2 de la historieta: La ofrenda y la noche en el mar">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">2</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>La ofrenda y la noche en el mar</h3>
     <p class="que">Tacaynamo deja caer polvos amarillos sobre las olas y pide al mar que los cuide. De noche, bajo una luna enorme, la balsa avanza con los tres a bordo y unos delfines saltan cerca.</p>
@@ -241,10 +248,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p3" data-seals="creado historico">
-  <button class="pic" data-i="2" aria-label="Ampliar la página 3">
+  <button class="pic rv" data-i="2" aria-label="Ampliar la página 3">
     <img src="img/pag-05.jpg" width="1241" height="877" loading="lazy" alt="Página 3 de la historieta: ¡Toc! La llegada">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">3</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>¡Toc! La llegada</h3>
     <p class="que">La corriente empuja la balsa contra unas rocas. Tuki y Pipo ladran y saltan sobre Tacaynamo hasta despertarlo: han llegado a una tierra nueva.</p>
@@ -254,10 +261,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p4" data-seals="creado">
-  <button class="pic" data-i="3" aria-label="Ampliar la página 4">
+  <button class="pic rv" data-i="3" aria-label="Ampliar la página 4">
     <img src="img/pag-06.jpg" width="1241" height="877" loading="lazy" alt="Página 4 de la historieta: Un pueblo sin balsas">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">4</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>Un pueblo sin balsas</h3>
     <p class="que">Desde una duna, Tacaynamo ve a un pueblo reunido junto a sus balsas rotas. El Anciano se pregunta cómo pescarán. Tacaynamo ofrece ayuda y los guerreros lo miran con desconfianza.</p>
@@ -267,10 +274,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p5" data-seals="adaptado creado">
-  <button class="pic" data-i="4" aria-label="Ampliar la página 5">
+  <button class="pic rv" data-i="4" aria-label="Ampliar la página 5">
     <img src="img/pag-07.jpg" width="1241" height="877" loading="lazy" alt="Página 5 de la historieta: ¿Un forastero?">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">5</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>¿Un forastero?</h3>
     <p class="que">El Guerrero Jefe cruza los brazos y duda del recién llegado. El pueblo murmura. Tacaynamo cuenta que cruzó el mar en una balsa de palos y el Anciano decide darle una oportunidad.</p>
@@ -280,10 +287,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p6" data-seals="creado">
-  <button class="pic" data-i="5" aria-label="Ampliar la página 6">
+  <button class="pic rv" data-i="5" aria-label="Ampliar la página 6">
     <img src="img/pag-08.jpg" width="1241" height="877" loading="lazy" alt="Página 6 de la historieta: La ola">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">6</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>La ola</h3>
     <p class="que">Una ola gigante arrastra los palos hacia el mar. Tacaynamo los sujeta con una soga mientras Tuki y Pipo jalan un tronco hacia la arena. «¡Todos juntos! ¡Amarremos los palos!»</p>
@@ -293,10 +300,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p7" data-seals="creado historico">
-  <button class="pic" data-i="6" aria-label="Ampliar la página 7">
+  <button class="pic rv" data-i="6" aria-label="Ampliar la página 7">
     <img src="img/pag-09.jpg" width="1241" height="877" loading="lazy" alt="Página 7 de la historieta: Muchas totoras juntas">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">7</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Muchas totoras juntas</h3>
     <p class="que">Tacaynamo enseña a atar manojos de totora bien apretados. Todo el pueblo empuja la nueva balsa al agua: «Una totora sola se rompe. Muchas juntas no.»</p>
@@ -306,10 +313,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p8" data-seals="creado">
-  <button class="pic" data-i="7" aria-label="Ampliar la página 8">
+  <button class="pic rv" data-i="7" aria-label="Ampliar la página 8">
     <img src="img/pag-10.jpg" width="1241" height="877" loading="lazy" alt="Página 8 de la historieta: Juntos hacemos más">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">8</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>Juntos hacemos más</h3>
     <p class="que">El Guerrero Jefe se acerca a Tacaynamo frente a la balsa terminada. Tacaynamo le responde que cada uno sabe algo distinto y que juntos hacen más. Se dan la mano.</p>
@@ -319,10 +326,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p9" data-seals="adaptado historico">
-  <button class="pic" data-i="8" aria-label="Ampliar la página 9">
+  <button class="pic rv" data-i="8" aria-label="Ampliar la página 9">
     <img src="img/pag-11.jpg" width="1241" height="877" loading="lazy" alt="Página 9 de la historieta: ¿Quieres guiarnos?">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">9</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>¿Quieres guiarnos?</h3>
     <p class="que">Con las balsas nuevas, los pescadores vuelven con las redes llenas. El Anciano le dice a Tacaynamo que les enseñó a trabajar juntos y le pide que los guíe. Tacaynamo se emociona.</p>
@@ -332,10 +339,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p10" data-seals="adaptado historico">
-  <button class="pic" data-i="9" aria-label="Ampliar la página 10">
+  <button class="pic rv" data-i="9" aria-label="Ampliar la página 10">
     <img src="img/pag-12.jpg" width="1241" height="877" loading="lazy" alt="Página 10 de la historieta: ¡Chimor Capac!">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">10</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>¡Chimor Capac!</h3>
     <p class="que">Tacaynamo acepta: «¡Será un honor!». El pueblo levanta los brazos y lo aclama. El joven que cruzó el mar se convierte en Chimor Capac, el señor de Chimor.</p>
@@ -345,10 +352,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p11" data-seals="adaptado creado">
-  <button class="pic" data-i="10" aria-label="Ampliar la página 11">
+  <button class="pic rv" data-i="10" aria-label="Ampliar la página 11">
     <img src="img/pag-13.jpg" width="1241" height="877" loading="lazy" alt="Página 11 de la historieta: La señal de la luna">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">11</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
     <h3>La señal de la luna</h3>
     <p class="que">De noche, Tacaynamo se pregunta dónde levantarán la ciudad. La Sacerdotisa pide una señal a la luna y un rayo de luz cae sobre una pampa frente al mar. «¡Allí!»</p>
@@ -358,10 +365,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p12" data-seals="leyenda historico">
-  <button class="pic" data-i="11" aria-label="Ampliar la página 12">
+  <button class="pic rv" data-i="11" aria-label="Ampliar la página 12">
     <img src="img/pag-14.jpg" width="1241" height="877" loading="lazy" alt="Página 12 de la historieta: Adobe por adobe: Chan Chan">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">12</span><div class="seals"><img src="img/sello-leyenda.png" width="34" height="34" alt="Leyenda" title="Leyenda"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Adobe por adobe: Chan Chan</h3>
     <p class="que">Todo el pueblo amasa barro y levanta muros. Tacaynamo anima a todos: «¡Adobe por adobe, juntos lograremos grandes cosas!». La muralla queda decorada con relieves de peces y olas.</p>
@@ -371,10 +378,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p13" data-seals="adaptado historico">
-  <button class="pic" data-i="12" aria-label="Ampliar la página 13">
+  <button class="pic rv" data-i="12" aria-label="Ampliar la página 13">
     <img src="img/pag-15.jpg" width="1241" height="877" loading="lazy" alt="Página 13 de la historieta: Cada uno con su oficio">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">13</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Cada uno con su oficio</h3>
     <p class="que">En la ciudad, una ceramista muestra su vasija negra y brillante, un orfebre martilla una lámina de metal y una tejedora trabaja en su telar. Tacaynamo y Pipo pasean contentos.</p>
@@ -384,10 +391,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p14" data-seals="adaptado historico">
-  <button class="pic" data-i="13" aria-label="Ampliar la página 14">
+  <button class="pic rv" data-i="13" aria-label="Ampliar la página 14">
     <img src="img/pag-16.jpg" width="1241" height="877" loading="lazy" alt="Página 14 de la historieta: Un pescado por una vasija">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">14</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Un pescado por una vasija</h3>
     <p class="que">En la plaza hay puestos de intercambio. Un pescador cambia un pescado por una vasija y unos niños juegan con Tuki y Pipo. «Todos dan lo que saben hacer. ¡A nadie le falta nada!»</p>
@@ -397,10 +404,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p15" data-seals="adaptado historico">
-  <button class="pic" data-i="14" aria-label="Ampliar la página 15">
+  <button class="pic rv" data-i="14" aria-label="Ampliar la página 15">
     <img src="img/pag-17.jpg" width="1241" height="877" loading="lazy" alt="Página 15 de la historieta: Gracias, luna">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">15</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Gracias, luna</h3>
     <p class="que">Frente a un templo con una luna en relieve, la Sacerdotisa ofrece frutos de la tierra. Tacaynamo agradece a la luna por haberlos guiado.</p>
@@ -410,10 +417,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p16" data-seals="adaptado creado historico">
-  <button class="pic" data-i="15" aria-label="Ampliar la página 16">
+  <button class="pic rv" data-i="15" aria-label="Ampliar la página 16">
     <img src="img/pag-18.jpg" width="1241" height="877" loading="lazy" alt="Página 16 de la historieta: Pasaron muchos años">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">16</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Pasaron muchos años</h3>
     <p class="que">Una franja de lunas marca el paso del tiempo. Tacaynamo, ya anciano, coloca su tocado en la cabeza de su hijo Guacricur: «Hijo, cuida de nuestro pueblo». Tuki y Pipo, viejitos, duermen a sus pies.</p>
@@ -423,10 +430,10 @@ img{max-width:100%;height:auto;display:block}
   </div>
 </article>
 <article class="scene" id="p17" data-seals="creado historico">
-  <button class="pic" data-i="16" aria-label="Ampliar la página 17">
+  <button class="pic rv" data-i="16" aria-label="Ampliar la página 17">
     <img src="img/pag-19.jpg" width="1241" height="877" loading="lazy" alt="Página 17 de la historieta: Tuki y Pipo en cerámica">
   </button>
-  <div class="txt">
+  <div class="txt rv" style="--d:.1s">
     <div class="head"><span class="num">17</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
     <h3>Tuki y Pipo en cerámica</h3>
     <p class="que">Cuando Tuki y Pipo se despiden, los artesanos modelan su recuerdo en cerámica negra. Tacaynamo los mira desde su asiento y repite: «¡Pasito a pasito, la luna nos guía!»</p>
@@ -458,11 +465,11 @@ td.s{font-size:13px;color:var(--soft);width:24%}
 </style>
 <section class="hz" id="historia">
   <div class="wrap">
-    <div class="intro">
+    <div class="intro rv">
       <h2>Lo histórico, reforzado</h2>
       <p>Todo lo que en la historieta es explícitamente histórico, reunido en un solo lugar y con más contexto del que cabe en un recuadro. Los números rosados llevan a la escena donde aparece.</p>
     </div>
-    <table class="stack">
+    <table class="stack rv">
       <thead><tr><th>Elemento</th><th>Lo que dicen las fuentes</th><th>Fuente</th></tr></thead>
       <tbody>
         <tr><td data-l="Elemento">Tacaynamo y su llegada por mar<br><a href="#p1">1</a><a href="#p3">3</a><a href="#p5">5</a></td><td data-l="Qué dicen">Llegó en una balsa de palos, dijo venir a gobernar desde la otra parte del mar y nadie supo de dónde salió. Se le recuerda como fundador de la dinastía chimú.</td><td class="s" data-l="Fuente">Crónica anónima de 1604, citada por Kauffmann Doig (1962); Vargas Ugarte</td></tr>
@@ -481,7 +488,7 @@ td.s{font-size:13px;color:var(--soft);width:24%}
     </table>
 
     <div class="two">
-      <div>
+      <div class="rv">
         <h3>Lo que dejamos fuera a propósito</h3>
         <p class="muted">Circulan versiones de la leyenda con detalles que no encontramos en fuentes confiables. No los usamos:</p>
         <ul>
@@ -491,7 +498,7 @@ td.s{font-size:13px;color:var(--soft);width:24%}
           <li>Nombres de lugares reales dentro de la ficción. Solo Chan Chan aparece en la narración; los demás lugares van en los recuadros.</li>
         </ul>
       </div>
-      <div>
+      <div class="rv" style="--d:.12s">
         <h3>Lo que inventamos, y por qué</h3>
         <ul>
           <li><b>Tuki y Pipo.</b> Dos perros sin pelo, propios del equipo, que acompañan al lector y muestran emociones sin palabras.</li>
@@ -521,14 +528,14 @@ td.s{font-size:13px;color:var(--soft);width:24%}
 <section class="res" id="rescatar">
   <img class="bird" src="img/motivo-algarrobo.png" alt="">
   <div class="wrap">
-    <h2>Qué se puede rescatar de la historia</h2>
+    <h2 class="rv">Qué se puede rescatar de la historia</h2>
     <div class="vals">
-      <div><h3>Valentía</h3><p>Tacaynamo cruza el mar sin saber qué encontrará y se lanza contra la ola para salvar los palos (págs. 1 a 6).</p></div>
-      <div><h3>Respeto</h3><p>El forastero no se impone: escucha, ofrece ayuda y acepta la mano del que dudó de él (págs. 4 a 8).</p></div>
-      <div><h3>Trabajo en equipo</h3><p>Una totora sola se rompe; muchas juntas, no. La misma idea levanta Chan Chan adobe por adobe (págs. 7 y 12).</p></div>
+      <div class="rv" style="--d:0.00s"><h3>Valentía</h3><p>Tacaynamo cruza el mar sin saber qué encontrará y se lanza contra la ola para salvar los palos (págs. 1 a 6).</p></div>
+      <div class="rv" style="--d:0.12s"><h3>Respeto</h3><p>El forastero no se impone: escucha, ofrece ayuda y acepta la mano del que dudó de él (págs. 4 a 8).</p></div>
+      <div class="rv" style="--d:0.24s"><h3>Trabajo en equipo</h3><p>Una totora sola se rompe; muchas juntas, no. La misma idea levanta Chan Chan adobe por adobe (págs. 7 y 12).</p></div>
     </div>
     <div class="go">
-      <div>
+      <div class="rv">
         <h3>Para después de leer</h3>
         <ul>
           <li>Buscar los cuatro sellos en cada página y contar cuántas escenas son leyenda, cuántas creadas y cuántas tienen un dato histórico.</li>
@@ -536,7 +543,7 @@ td.s{font-size:13px;color:var(--soft);width:24%}
           <li>Responder juntos la pregunta final: ¿qué nos enseña la historia? Juntos se construye un hogar.</li>
         </ul>
       </div>
-      <div>
+      <div class="rv" style="--d:.12s">
         <h3>Para visitar en Trujillo</h3>
         <ul>
           <li><b>Chan Chan</b> y su museo de sitio: los frisos de peces y olas del conjunto Nik An son los que inspiraron el muro de la página 12.</li>
@@ -561,6 +568,67 @@ td.s{font-size:13px;color:var(--soft);width:24%}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot .lg{background:var(--crema);border-radius:16px;padding:16px;display:inline-block}}
 :root[data-theme=dark] .foot .lg{background:var(--crema);border-radius:16px;padding:16px;display:inline-block}
 </style>
+
+<style>
+.game{background:var(--verde);color:var(--crema);padding-block:clamp(56px,8vw,96px)}
+.game .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
+.game .intro p{margin:0;color:#F1DAB6e6;font-size:17px}
+.game .lvl{display:inline-block;background:var(--fucsia);color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:4px 14px;margin-bottom:14px}
+.stage{max-width:820px;margin:0 auto;position:relative;border:6px solid var(--oro);border-radius:22px;overflow:hidden;background:#1E7FA8;box-shadow:0 30px 60px -24px #000a;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;height:min(600px,72vh);cursor:grab}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:12px 14px;pointer-events:none;background:linear-gradient(#0D4633cc,#0D463300)}
+.lives{display:flex;gap:4px}
+.lives svg{width:22px;height:22px}
+.prog{flex:1;height:10px;border-radius:99px;background:#F1DAB640;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--oro);width:0}
+.prog b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--fucsia);border:3px solid #fff;left:0}
+.dust{font-weight:700;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.dust::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(#FFE58A,#D1951F);box-shadow:0 0 8px #FFD24D}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#0D4633d9;transition:opacity .3s}
+.ov[hidden],.ov .keys[hidden]{display:none}
+.ov .card{max-width:440px}
+.ov h3{font-size:clamp(26px,4vw,36px);margin-bottom:10px;color:#fff}
+.ov p{color:#F1DAB6e6;margin:0 0 20px}
+.ov .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px;font-size:14px}
+.ov .keys span{border:1.5px solid #F1DAB666;border-radius:99px;padding:4px 12px}
+.ov button,.pad button{min-height:48px;padding:0 26px;border-radius:99px;border:0;background:var(--fucsia);color:#fff;font:700 16px Poppins,sans-serif;cursor:pointer}
+.pad{display:none;justify-content:space-between;gap:12px;margin:14px auto 0;max-width:820px}
+.pad button{flex:1;background:#F1DAB61f;border:1.5px solid #F1DAB666;font-size:22px;min-height:56px}
+.pad button:active{background:#F1DAB640}
+.game .note{text-align:center;margin-top:14px;font-size:14px;color:#F1DAB6b3}
+@media(hover:none),(max-width:700px){.pad{display:flex}}
+@media(max-width:860px){.game .intro{grid-template-columns:1fr}}
+</style>
+<section class="game" id="juego">
+  <div class="wrap">
+    <div class="intro rv">
+      <div><span class="lvl">Nivel 1</span><h2>Cruza el mar con Tacaynamo</h2></div>
+      <p>Guía el caballito de totora de una isla a otra. Esquiva las olas, las rocas y los palos a la deriva, y recoge los polvos amarillos de la ofrenda. Tuki y Pipo viajan contigo.</p>
+    </div>
+    <div class="stage rv" id="stage">
+      <canvas id="cv" aria-label="Minijuego: un caballito de totora visto desde arriba esquiva olas y rocas" role="img"></canvas>
+      <div class="hud" aria-hidden="true">
+        <div class="lives" id="lives"></div>
+        <div class="prog"><i id="pbar"></i><b id="pdot"></b></div>
+        <div class="dust" id="dust">0</div>
+      </div>
+      <div class="ov" id="ov">
+        <div class="card">
+          <h3 id="ovt">¡Pasito a pasito, la luna nos guía!</h3>
+          <p id="ovp">Lleva a Tacaynamo, Tuki y Pipo hasta la tierra nueva. Tienes tres vidas.</p>
+          <div class="keys" id="ovk"><span>Flechas o A y D para moverte</span><span>En celular, desliza el dedo</span></div>
+          <button id="ovb">Zarpar</button>
+        </div>
+      </div>
+    </div>
+    <div class="pad" aria-label="Controles táctiles">
+      <button id="bl" aria-label="Mover a la izquierda">◀</button>
+      <button id="br" aria-label="Mover a la derecha">▶</button>
+    </div>
+    <p class="note">Las islas, las olas y los obstáculos son parte del juego, no de la historia documentada.</p>
+  </div>
+</section>
+
 <footer class="foot wrap">
   <div class="grid">
     <div>
@@ -571,16 +639,16 @@ td.s{font-size:13px;color:var(--soft);width:24%}
     <div>
       <h3>Fuentes</h3>
       <ol>
-        <li>Crónica anónima de Trujillo (1604), publicada por R. Vargas Ugarte como «Relación de Taycanamo»; citada por F. Kauffmann Doig, <i>Manual de arqueología peruana</i>.</li>
-        <li>Gonzáles Mattos, J. L. (2001). Tesis de maestría, PUCP.</li>
-        <li>Tavera Vega, L. (s. f.). Arqueología del Perú, arqueologiadelperu.com.ar.</li>
-        <li>Huisa Dávila (2014).</li>
-        <li>Holm, O. «Una leyenda de migración». <i>Humanitas</i>, Universidad Central del Ecuador.</li>
-        <li><a href="https://whc.unesco.org/es/list/366">UNESCO. Zona arqueológica de Chan Chan, n.º 366.</a></li>
-        <li><a href="https://www.bcrp.gob.pe/docs/Proyeccion-Institucional/Museo/nacion-ancestral/cartilla-caballito-de-totora.pdf">BCRP, Museo Central. Cartilla «Caballito de totora».</a></li>
-        <li><a href="https://www.metmuseum.org/es/essays/ancient-andean-metalworking">The Met. La orfebrería andina antigua (900–1532 d. C.).</a></li>
-        <li><a href="https://museamos.cultura.pe/sites/default/files/publicaciones/pdf/catalogoperroperuano_2021.03.01.pdf">Ministerio de Cultura (2021). Catálogo «Perro peruano sin pelo».</a></li>
-        <li>Luis Fox, «Nación Chimú» (historieta), referencia de lectura.</li>
+        <li class="rv" style="--d:0.56s">Crónica anónima de Trujillo (1604), publicada por R. Vargas Ugarte como «Relación de Taycanamo»; citada por F. Kauffmann Doig, <i>Manual de arqueología peruana</i>.</li>
+        <li class="rv" style="--d:0.63s">Gonzáles Mattos, J. L. (2001). Tesis de maestría, PUCP.</li>
+        <li class="rv" style="--d:0.70s">Tavera Vega, L. (s. f.). Arqueología del Perú, arqueologiadelperu.com.ar.</li>
+        <li class="rv" style="--d:0.77s">Huisa Dávila (2014).</li>
+        <li class="rv" style="--d:0.84s">Holm, O. «Una leyenda de migración». <i>Humanitas</i>, Universidad Central del Ecuador.</li>
+        <li class="rv" style="--d:0.91s"><a href="https://whc.unesco.org/es/list/366">UNESCO. Zona arqueológica de Chan Chan, n.º 366.</a></li>
+        <li class="rv" style="--d:0.98s"><a href="https://www.bcrp.gob.pe/docs/Proyeccion-Institucional/Museo/nacion-ancestral/cartilla-caballito-de-totora.pdf">BCRP, Museo Central. Cartilla «Caballito de totora».</a></li>
+        <li class="rv" style="--d:1.05s"><a href="https://www.metmuseum.org/es/essays/ancient-andean-metalworking">The Met. La orfebrería andina antigua (900–1532 d. C.).</a></li>
+        <li class="rv" style="--d:1.12s"><a href="https://museamos.cultura.pe/sites/default/files/publicaciones/pdf/catalogoperroperuano_2021.03.01.pdf">Ministerio de Cultura (2021). Catálogo «Perro peruano sin pelo».</a></li>
+        <li class="rv" style="--d:1.19s">Luis Fox, «Nación Chimú» (historieta), referencia de lectura.</li>
       </ol>
     </div>
   </div>
@@ -622,6 +690,284 @@ dialog::backdrop{background:#04150fe6}
   document.getElementById('lbc').onclick=()=>dlg.close();
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
   dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+}
+
+{
+  /* Animaciones al hacer scroll */
+  const rvs=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const revObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rvs.forEach(el=>revObs.observe(el));
+  }else rvs.forEach(el=>el.classList.add('in'));
+}
+{
+  /* Minijuego: el caballito de totora */
+  const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), stage=document.getElementById('stage');
+  const ov=document.getElementById('ov'), ovt=document.getElementById('ovt'), ovp=document.getElementById('ovp'), ovk=document.getElementById('ovk'), ovb=document.getElementById('ovb');
+  const livesEl=document.getElementById('lives'), pbar=document.getElementById('pbar'), pdot=document.getElementById('pdot'), dustEl=document.getElementById('dust');
+  const GOAL=5200, MAXL=3;
+  let W=0,H=0,dpr=1, state='ready', last=0, t=0;
+  let g={};
+  const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#F72F53" stroke="#fff" stroke-width="1.5"/></svg>';
+  const heartOff='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="#F1DAB688" stroke-width="1.5"/></svg>';
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const keys={};
+
+  function size(){
+    const r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(g.bx!==undefined){g.bx=Math.min(Math.max(g.bx,30),W-30);g.by=Math.min(Math.max(g.by,H*.45),H*.85);}
+    if(state==='ready') reset();
+    if(state!=='play') draw();
+  }
+  const ro=new ResizeObserver(size); ro.observe(cv);
+
+  function reset(){
+    g={bx:W/2,by:H*.74,vx:0,tilt:0,dist:0,v:150,lives:MAXL,dust:0,inv:0,obs:[],wake:[],pops:[],next:300,dock:0,tx:null,shake:0};
+    hud();
+  }
+  function hud(){
+    livesEl.innerHTML=Array.from({length:MAXL},(_,i)=>i<g.lives?heart:heartOff).join('');
+    const p=Math.min(g.dist/GOAL,1); pbar.style.width=(p*100)+'%'; pdot.style.left=(p*100)+'%';
+    dustEl.textContent=g.dust;
+  }
+
+  /* Aparición de obstáculos */
+  function spawn(){
+    const p=g.dist/GOAL, r=Math.random(), m=34;
+    if(r<.42){
+      const n=(p>.45&&Math.random()<.45)?2:1;
+      for(let i=0;i<n;i++){const rr=rnd(15,26);g.obs.push({k:'rock',x:rnd(m,W-m),y:-40-i*rnd(30,70),r:rr,pts:Array.from({length:9},()=>rnd(.78,1.12)),rot:rnd(0,6.3)});}
+    }else if(r<.74){
+      const w=rnd(W*.28,W*.46);g.obs.push({k:'wave',x:rnd(w/2,W-w/2),y:-30,w,dir:Math.random()<.5?-1:1,sp:rnd(40,70)+p*80,ph:rnd(0,6)});
+    }else{
+      const L=rnd(54,84);g.obs.push({k:'log',x:rnd(m+L/2,W-m-L/2),y:-30,L,dir:Math.random()<.5?-1:1,sp:rnd(12,30),a:rnd(-.35,.35)});
+    }
+    if(Math.random()<.6) g.obs.push({k:'dust',x:rnd(m,W-m),y:-rnd(80,140),r:10});
+  }
+
+  /* Choques: tres círculos a lo largo del caballito */
+  function boatCircles(){return [[g.bx,g.by-30],[g.bx,g.by],[g.bx,g.by+30]];}
+  function segDist(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy;let u=l?((px-x1)*dx+(py-y1)*dy)/l:0;u=Math.max(0,Math.min(1,u));const qx=x1+u*dx-px,qy=y1+u*dy-py;return Math.sqrt(qx*qx+qy*qy);}
+  function hits(o){
+    const cs=boatCircles(), br=13;
+    for(const [cx,cy] of cs){
+      if(o.k==='rock'&&Math.hypot(cx-o.x,cy-o.y)<o.r*.85+br) return true;
+      if(o.k==='dust'&&Math.hypot(cx-o.x,cy-o.y)<o.r+br+4) return true;
+      if(o.k==='wave'&&segDist(cx,cy,o.x-o.w/2,o.y,o.x+o.w/2,o.y)<br+7) return true;
+      if(o.k==='log'){const c=Math.cos(o.a)*o.L/2,s=Math.sin(o.a)*o.L/2;if(segDist(cx,cy,o.x-c,o.y-s,o.x+c,o.y+s)<br+6) return true;}
+    }
+    return false;
+  }
+  function pop(txt,x,y,col){g.pops.push({txt,x,y,life:1,col});}
+
+  function update(dt){
+    t+=dt;
+    if(state==='dock'){
+      g.dock+=dt; g.by-=60*dt; g.v*=.96;
+      if(g.dock>1.4){state='win';show('win');}
+    }
+    if(state!=='play'&&state!=='dock') return;
+    const p=g.dist/GOAL;
+    if(state==='play'){
+      g.v=150+p*70;
+      let ax=0;
+      if(keys.l) ax-=1; if(keys.r) ax+=1;
+      let ay=0; if(keys.u) ay-=1; if(keys.d) ay+=1;
+      if(g.tx!==null){const dx=g.tx-g.bx;ax=Math.max(-1,Math.min(1,dx/40));}
+      g.vx+=(ax*300-g.vx)*Math.min(1,dt*8);
+      g.bx+=g.vx*dt; g.by+=ay*180*dt;
+      if(g.ty!=null){g.by+=(g.ty-g.by)*Math.min(1,dt*4);}
+      g.bx=Math.min(Math.max(g.bx,26),W-26); g.by=Math.min(Math.max(g.by,H*.45),H*.85);
+      g.tilt+=((g.vx/300)*.22-g.tilt)*Math.min(1,dt*10);
+    }
+    g.dist+=g.v*dt;
+    while(g.dist>=g.next&&g.dist<GOAL-H*.9){spawn();g.next+=rnd(150,230)*(1-p*.3);}
+    for(const o of g.obs){
+      o.y+=g.v*dt;
+      if(o.k==='wave'){o.x+=o.dir*o.sp*dt;if(o.x<o.w/2){o.x=o.w/2;o.dir=1;}if(o.x>W-o.w/2){o.x=W-o.w/2;o.dir=-1;}o.ph+=dt*3;}
+      if(o.k==='log'){o.x+=o.dir*o.sp*dt;o.a+=dt*.15*o.dir;if(o.x<o.L/2||o.x>W-o.L/2)o.dir*=-1;}
+      if(state==='play'&&!o.done&&hits(o)){
+        if(o.k==='dust'){o.done=true;g.dust++;pop('+1',o.x,o.y,'#FFD24D');}
+        else if(g.inv<=0){
+          o.done=true;g.lives--;g.inv=1.5;g.shake=.35;
+          pop(o.k==='wave'?'¡SPLASH!':'¡GUAU!',g.bx,g.by-60,'#fff');
+          if(g.lives<=0){state='over';show('over');}
+        }
+      }
+    }
+    g.obs=g.obs.filter(o=>o.y<H+80&&!(o.k==='dust'&&o.done));
+    g.inv=Math.max(0,g.inv-dt); g.shake=Math.max(0,g.shake-dt);
+    /* estela */
+    if(Math.random()<dt*24) g.wake.push({x:g.bx+rnd(-6,6),y:g.by+50,r:rnd(4,8),life:1});
+    for(const w of g.wake){w.y+=g.v*dt*.95;w.r+=dt*14;w.life-=dt*.9;}
+    g.wake=g.wake.filter(w=>w.life>0);
+    for(const q of g.pops){q.y-=40*dt;q.life-=dt*1.1;}
+    g.pops=g.pops.filter(q=>q.life>0);
+    if(state==='play'&&g.dist>=GOAL){g.dist=GOAL;state='dock';g.tx=null;}
+    hud();
+  }
+
+  /* Dibujo */
+  function sea(){
+    const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1C6E9C');gr.addColorStop(.5,'#2496BC');gr.addColorStop(1,'#33B2CC');
+    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    const cell=64, off=(g.dist||0)%cell;
+    ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.lineCap='round';
+    for(let y=-cell;y<H+cell;y+=cell){for(let x=0;x<W+cell;x+=cell){
+      const sx=x+((y/cell)%2?cell/2:0)+Math.sin(t*1.2+y*.05+x*.03)*6, sy=y+off;
+      ctx.beginPath();ctx.moveTo(sx-10,sy);ctx.quadraticCurveTo(sx-5,sy-5,sx,sy);ctx.quadraticCurveTo(sx+5,sy+5,sx+10,sy);ctx.stroke();
+    }}
+  }
+  function blob(x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+  function island(x,y,rw,rh,dest){
+    ctx.save();
+    ctx.fillStyle='rgba(160,235,240,.45)';ctx.beginPath();ctx.ellipse(x,y,rw+26,rh+20,0,0,7);ctx.fill();
+    ctx.fillStyle='rgba(200,245,245,.5)';ctx.beginPath();ctx.ellipse(x,y,rw+12,rh+9,0,0,7);ctx.fill();
+    ctx.fillStyle='#F0CF8E';ctx.beginPath();ctx.ellipse(x,y,rw,rh,0,0,7);ctx.fill();
+    ctx.fillStyle='#E2B670';ctx.beginPath();ctx.ellipse(x,y+rh*.15,rw*.8,rh*.65,0,0,7);ctx.fill();
+    if(dest){
+      /* muros de adobe de la tierra nueva */
+      ctx.fillStyle='#C9874F';
+      for(let i=-2;i<=2;i++){ctx.fillRect(x+i*rw*.3-rw*.11,y-rh*.55,rw*.22,rh*.42);}
+      ctx.fillStyle='#A86A3A';ctx.fillRect(x-rw*.7,y-rh*.15,rw*1.4,7);
+      ctx.fillStyle='#8C5A2E';
+      for(let i=-3;i<=3;i++){ctx.save();ctx.translate(x+i*rw*.18,y+rh*.6);ctx.rotate(.15*i);ctx.fillRect(-3,-12,6,24);ctx.restore();}
+    }
+    const trees=dest?[[-.75,-.2],[.78,-.1],[-.5,.45],[.55,.45]]:[[-.4,-.3],[.35,-.35],[0,.25],[-.65,.2],[.62,.15]];
+    for(const [a,b] of trees){const tx=x+a*rw,ty=y+b*rh;blob(tx+3,ty+3,16,'rgba(0,0,0,.15)');blob(tx,ty,16,'#2F7D46');blob(tx-5,ty-4,9,'#45A35C');}
+    ctx.restore();
+  }
+  function rock(o){
+    ctx.save();ctx.translate(o.x,o.y);
+    ctx.strokeStyle=`rgba(255,255,255,${.35+.2*Math.sin(t*3+o.x)})`;ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(0,0,o.r*1.25+Math.sin(t*2+o.y*.02)*2,0,7);ctx.stroke();
+    ctx.rotate(o.rot);
+    const path=s=>{ctx.beginPath();o.pts.forEach((k,i)=>{const a=i/o.pts.length*6.283;const px=Math.cos(a)*o.r*k*s,py=Math.sin(a)*o.r*k*s;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.closePath();};
+    ctx.fillStyle='#3E4650';path(1);ctx.fill();
+    ctx.fillStyle='#5E6873';ctx.save();ctx.translate(-o.r*.15,-o.r*.18);path(.7);ctx.fill();ctx.restore();
+    ctx.fillStyle='#7D8994';ctx.save();ctx.translate(-o.r*.3,-o.r*.32);path(.32);ctx.fill();ctx.restore();
+    ctx.restore();
+  }
+  function wave(o){
+    const x1=o.x-o.w/2, n=Math.max(3,Math.round(o.w/26)), seg=o.w/n;
+    ctx.save();
+    ctx.fillStyle='rgba(14,70,110,.35)';ctx.beginPath();ctx.ellipse(o.x,o.y+9,o.w/2,10,0,0,7);ctx.fill();
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle='#8FE0EE';ctx.lineWidth=14;
+    ctx.beginPath();ctx.moveTo(x1,o.y+2);
+    for(let i=0;i<n;i++){const cx=x1+seg*i+seg/2;ctx.quadraticCurveTo(cx,o.y-8+Math.sin(o.ph+i)*3,x1+seg*(i+1),o.y+2);}ctx.stroke();
+    ctx.strokeStyle='#fff';ctx.lineWidth=6;ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.9)';
+    for(let i=0;i<=n;i++){blob(x1+seg*i,o.y-2+Math.sin(o.ph*1.3+i)*2,3.5,'rgba(255,255,255,.95)');}
+    ctx.restore();
+  }
+  function log(o){
+    ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.a);
+    ctx.fillStyle='rgba(10,50,80,.3)';ctx.beginPath();ctx.ellipse(3,5,o.L/2+4,9,0,0,7);ctx.fill();
+    ctx.fillStyle='#7A4A22';ctx.beginPath();ctx.moveTo(-o.L/2+7,-7);ctx.lineTo(o.L/2-7,-7);ctx.arc(o.L/2-7,0,7,-1.571,1.571);ctx.lineTo(-o.L/2+7,7);ctx.arc(-o.L/2+7,0,7,1.571,4.712);ctx.fill();
+    ctx.fillStyle='#93602F';ctx.fillRect(-o.L/2+6,-4,o.L-12,3);
+    ctx.fillStyle='#C99A62';ctx.beginPath();ctx.ellipse(o.L/2-2,0,4,6.5,0,0,7);ctx.fill();
+    ctx.strokeStyle='#7A4A22';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(o.L/2-2,0,2,3.5,0,0,7);ctx.stroke();
+    ctx.restore();
+  }
+  function dust(o){
+    const s=1+Math.sin(t*6+o.x)*.15;
+    ctx.save();ctx.translate(o.x,o.y);
+    ctx.fillStyle='rgba(255,210,77,.3)';ctx.beginPath();ctx.arc(0,0,o.r*2*s,0,7);ctx.fill();
+    const gr=ctx.createRadialGradient(-2,-2,1,0,0,o.r);gr.addColorStop(0,'#FFF3B0');gr.addColorStop(1,'#D1951F');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,o.r*s,0,7);ctx.fill();
+    ctx.fillStyle='#fff';for(let i=0;i<4;i++){const a=t*2+i*1.57;blob(Math.cos(a)*o.r*1.6,Math.sin(a)*o.r*1.6,1.6,'#fff');}
+    ctx.restore();
+  }
+  function dog(x,y,body,ang,wag){
+    ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+    ctx.strokeStyle=body;ctx.lineWidth=3;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(0,9);ctx.quadraticCurveTo(Math.sin(wag)*6,14,Math.sin(wag)*4,18);ctx.stroke();
+    ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,2,6,9,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-8,5.2,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-4.5,-10);ctx.lineTo(-7,-16+Math.sin(wag*.5));ctx.lineTo(-1.5,-12);ctx.fill();
+    ctx.beginPath();ctx.moveTo(4.5,-10);ctx.lineTo(7,-16-Math.sin(wag*.5));ctx.lineTo(1.5,-12);ctx.fill();
+    ctx.fillStyle='#F3E2B8';ctx.beginPath();ctx.ellipse(0,-10.5,2.6,2,0,0,7);ctx.fill();
+    ctx.fillStyle='#E9B33A';ctx.beginPath();ctx.arc(0,-3.4,1.9,0,7);ctx.fill();
+    ctx.fillStyle='#2A1609';ctx.beginPath();ctx.arc(0,-13.3,1.4,0,7);ctx.fill();
+    ctx.restore();
+  }
+  function boat(){
+    const x=g.bx+(g.shake>0?Math.sin(t*80)*4:0), y=g.by;
+    if(g.inv>0&&Math.floor(t*12)%2) ctx.globalAlpha=.45;
+    ctx.save();ctx.translate(x,y);ctx.rotate(g.tilt);
+    /* sombra */
+    ctx.fillStyle='rgba(8,40,70,.35)';ctx.beginPath();ctx.ellipse(5,7,19,52,0,0,7);ctx.fill();
+    /* casco de totora: proa en punta curvada, popa redondeada */
+    const hull=()=>{ctx.beginPath();ctx.moveTo(0,-62);ctx.bezierCurveTo(10,-52,17,-28,17,0);ctx.bezierCurveTo(17,28,14,46,0,50);ctx.bezierCurveTo(-14,46,-17,28,-17,0);ctx.bezierCurveTo(-17,-28,-10,-52,0,-62);ctx.closePath();};
+    ctx.fillStyle='#D9963F';hull();ctx.fill();
+    ctx.save();hull();ctx.clip();
+    ctx.strokeStyle='#F2C46B';ctx.lineWidth=2.2;
+    for(let i=-14;i<=14;i+=4.5){ctx.beginPath();ctx.moveTo(i,-62);ctx.quadraticCurveTo(i*1.05,0,i*.8,52);ctx.stroke();}
+    ctx.strokeStyle='#B8762E';ctx.lineWidth=1.2;
+    for(let i=-12;i<=12;i+=4.5){ctx.beginPath();ctx.moveTo(i+2,-62);ctx.quadraticCurveTo(i*1.05+2,0,i*.8+2,52);ctx.stroke();}
+    ctx.strokeStyle='#6E3F17';ctx.lineWidth=3;
+    for(const by of [-44,-26,-8,12,30,44]){ctx.beginPath();ctx.moveTo(-20,by);ctx.quadraticCurveTo(0,by+4,20,by);ctx.stroke();}
+    ctx.restore();
+    ctx.strokeStyle='#8A5220';ctx.lineWidth=1.5;hull();ctx.stroke();
+    /* punta enroscada de la proa */
+    ctx.fillStyle='#E7AE55';ctx.beginPath();ctx.arc(0,-60,4,0,7);ctx.fill();ctx.strokeStyle='#8A5220';ctx.stroke();
+    const wag=t*14;
+    /* Tuki adelante, Pipo atrás */
+    dog(0,-34,'#B2513A',0,wag);
+    dog(0,30,'#6F6872',Math.PI,wag+1.3);
+    /* Tacaynamo desde arriba: capa roja, hombros, tocado dorado */
+    ctx.fillStyle='#A8202A';ctx.beginPath();ctx.moveTo(-14,-4);ctx.quadraticCurveTo(-16,16,-8,20);ctx.lineTo(8,20);ctx.quadraticCurveTo(16,16,14,-4);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#E9D9B4';ctx.beginPath();ctx.ellipse(0,-2,12,7,0,0,7);ctx.fill();
+    ctx.fillStyle='#B97A4E';ctx.beginPath();ctx.ellipse(-12,0,3.5,5,0,0,7);ctx.ellipse(12,0,3.5,5,0,0,7);ctx.fill();
+    ctx.fillStyle='#3A2213';ctx.beginPath();ctx.arc(0,-4,6.5,0,7);ctx.fill();
+    ctx.fillStyle='#F2B33D';ctx.beginPath();ctx.moveTo(-11,-4);ctx.arc(0,-4,11,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#FFE08A';ctx.lineWidth=1.6;
+    for(let a=-2.8;a<=-.3;a+=.5){ctx.beginPath();ctx.moveTo(Math.cos(a)*4,-4+Math.sin(a)*4);ctx.lineTo(Math.cos(a)*10,-4+Math.sin(a)*10);ctx.stroke();}
+    ctx.fillStyle='#E07B1E';ctx.fillRect(-7,-5,14,3);
+    ctx.restore();ctx.globalAlpha=1;
+  }
+  function draw(){
+    if(!W) return;
+    sea();
+    if(!g.obs){reset();}
+    const so=g.by+92+g.dist; if(so<H+140) island(W/2,so,Math.min(W*.42,190),54,false);
+    const dy=g.by-110-(GOAL-g.dist); if(dy>-160) island(W/2,dy,Math.min(W*.45,210),70,true);
+    for(const w of g.wake){ctx.fillStyle=`rgba(255,255,255,${w.life*.35})`;ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,7);ctx.fill();}
+    for(const o of g.obs){if(o.k==='dust')dust(o);else if(o.k==='rock')rock(o);else if(o.k==='log')log(o);}
+    for(const o of g.obs){if(o.k==='wave')wave(o);}
+    boat();
+    for(const q of g.pops){ctx.save();ctx.globalAlpha=Math.max(0,q.life);ctx.font='800 22px Poppins, sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2A1609';ctx.strokeText(q.txt,q.x,q.y);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,q.y);ctx.restore();}
+  }
+  function loop(ts){
+    const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
+    update(dt);draw();
+    if(state==='play'||state==='dock') requestAnimationFrame(loop);
+  }
+  function show(kind){
+    ov.hidden=false;ovk.hidden=true;
+    if(kind==='over'){ovt.textContent='¡Las olas ganaron esta vez!';ovp.textContent=`Recorriste el ${Math.round(g.dist/GOAL*100)} % del camino y juntaste ${g.dust} polvos amarillos. Tuki y Pipo quieren intentarlo otra vez.`;ovb.textContent='Intentar de nuevo';}
+    if(kind==='win'){ovt.textContent='¡Llegaste a la tierra nueva!';ovp.textContent=`Tacaynamo, Tuki y Pipo cruzaron el mar con ${g.lives} ${g.lives===1?'vida':'vidas'} y ${g.dust} polvos amarillos para la ofrenda.`;ovb.textContent='Jugar otra vez';}
+  }
+  function start(){reset();state='play';ov.hidden=true;stage.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});last=performance.now();requestAnimationFrame(loop);cv.focus?.();}
+  ovb.addEventListener('click',()=>state==='pause'?resume():start());
+
+  const map={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
+  window.addEventListener('keydown',e=>{const k=map[e.code];if(k&&state==='play'){keys[k]=true;g.tx=null;g.ty=null;e.preventDefault();}});
+  window.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=false;});
+  const toLocal=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+  cv.addEventListener('pointerdown',e=>{if(state!=='play')return;cv.setPointerCapture(e.pointerId);const[x,y]=toLocal(e);g.tx=x;g.ty=Math.min(Math.max(y,H*.45),H*.85);});
+  cv.addEventListener('pointermove',e=>{if(state!=='play'||!cv.hasPointerCapture(e.pointerId))return;const[x,y]=toLocal(e);g.tx=x;g.ty=Math.min(Math.max(y,H*.45),H*.85);});
+  const endP=()=>{g.tx=null;g.ty=null;};
+  cv.addEventListener('pointerup',endP);cv.addEventListener('pointercancel',endP);
+  const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;g.tx=null;});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=false));};
+  hold(document.getElementById('bl'),'l');hold(document.getElementById('br'),'r');
+  /* Pausa si la pestaña se oculta */
+  function resume(){state='play';ov.hidden=true;last=performance.now();requestAnimationFrame(loop);}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'){state='pause';ov.hidden=false;ovk.hidden=true;ovt.textContent='Pausa';ovp.textContent='La balsa te espera.';ovb.textContent='Seguir';}});
+  size();
 }
 </script>
 </body>
