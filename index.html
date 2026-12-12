@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La leyenda de Tacaynamo, escena por escena</title>
+<meta name="claude:search" content="Página guía de una historieta infantil sobre la leyenda de Tacaynamo y la cultura chimú, de la editorial Katikil Estudio. Recorre las 17 escenas con su imagen, explica cómo se adaptó cada una y refuerza los datos históricos con fuentes. Se filtran las escenas por sellos de leyenda, adaptado, creado e histórico. Colores verde, crema, fucsia y arcilla.">
+<meta name="description" content="La historieta de Katikil Estudio sobre Tacaynamo, fundador legendario de Chan Chan, explicada escena por escena: qué es leyenda, qué se adaptó y qué es hecho histórico.">
+<link rel="icon" href="img/katikil-isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+/* Katikil: verde andino domina, crema textil de fondo, fucsia como acento, arcillas para los sellos */
+:root{color-scheme:light dark;--verde:#0D4633;--fucsia:#F72F53;--crema:#F1DAB6;--roja:#831717;--tierra:#5B2D10;--terra:#E95113;--oro:#D1951F;
+--bg:light-dark(#F1DAB6,#08291E);--paper:light-dark(#F8EAD3,#0D3A2B);--ink:light-dark(#2A1609,#F4E6CE);--soft:light-dark(#5B2D10,#D9C19A);--line:light-dark(#DCC29A,#1F5442);--band:light-dark(#0D4633,#0D4633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--fucsia);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--verde);color:var(--crema)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.top .brand img{width:38px;height:38px}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:99px}
+.top nav a:hover{background:#ffffff1a}
+@media(max-width:760px){.top .brand span{display:none}.top nav a{font-size:13px;padding:10px 9px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/katikil-isotipo.png" width="38" height="38" alt="Isotipo de Katikil Estudio"><span>Katikil Estudio</span></a>
+    <nav aria-label="Secciones">
+      <a href="#sellos">Los sellos</a>
+      <a href="#cronica">La crónica</a>
+      <a href="#escenas">Escenas</a>
+      <a href="#historia">Lo histórico</a>
+      <a href="#rescatar">Para rescatar</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--verde);color:var(--crema);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px) clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.03em;line-height:1.02;font-weight:800}
+.hero h1 small{display:block;font-size:.42em;font-weight:600;font-style:italic;letter-spacing:0;color:var(--oro);margin-bottom:.5em}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);margin:22px 0 28px;color:#F1DAB6e6;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.a{background:var(--fucsia);color:#fff}
+.btn.b{border:2px solid #F1DAB680;color:var(--crema)}
+.btn:hover{filter:brightness(1.08)}
+.cover{position:relative}
+.cover img{border-radius:18px;box-shadow:0 30px 60px -20px #00000080;border:6px solid var(--oro);transform:rotate(1.4deg)}
+.cover .age{position:absolute;left:-14px;bottom:-18px;width:86px;height:86px;border-radius:50%;background:var(--terra);color:var(--verde);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1;font-size:22px;transform:rotate(-8deg)}
+.cover .age span{display:block;font-size:13px;font-weight:700}
+.hero .bird{position:absolute;width:150px;opacity:.16;pointer-events:none}
+.hero .b1{right:-20px;top:20px}.hero .b2{left:38%;bottom:-30px;width:180px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:30px;font-size:14px;color:#F1DAB6cc}
+.facts b{display:block;font-size:22px;color:var(--crema);line-height:1.1}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.cover{order:-1}}
+</style>
+<section class="hero" id="inicio">
+  <img class="bird b1" src="img/motivo-pelicano.png" alt="">
+  <img class="bird b2" src="img/motivo-caballito.png" alt="">
+  <div class="wrap">
+    <div>
+      <h1><small>Una historieta de Katikil Estudio</small>La leyenda de Tacaynamo, escena por escena</h1>
+      <p class="lead">El joven que cruzó el mar, se ganó la confianza de un pueblo y, según la leyenda, fundó Chan Chan. Aquí verás cada página de la historieta, cómo la adaptamos para niñas y niños de 6 a 9 años y qué datos de la cultura chimú puedes comprobar.</p>
+      <div class="btns"><a class="btn a" href="#escenas">Ver las 17 escenas</a><a class="btn b" href="#historia">Lo que es historia</a></div>
+      <div class="facts"><div><b>17</b>escenas ilustradas</div><div><b>1604</b>año de la crónica</div><div><b>4</b>sellos de procedencia</div></div>
+    </div>
+    <div class="cover">
+      <img src="img/pag-01.jpg" width="1241" height="877" alt="Portada: Tacaynamo con su capa roja y sus dos perros en una playa, con Chan Chan y una balsa al fondo. Título: La leyenda de Tacaynamo, el fundador de Chan Chan.">
+      <div class="age">6–9<span>años</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sellos{padding-block:clamp(56px,8vw,96px)}
+.sellos .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sellos .intro p{font-size:17px;color:var(--soft);margin:0}
+.slist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.seal{padding:24px 22px 26px 0;border-right:1px solid var(--line)}
+.seal+.seal{padding-left:22px}.seal:last-child{border-right:0}
+.seal img{width:64px;height:64px;margin-bottom:14px}
+.seal h3{font-size:20px;margin-bottom:6px}
+.seal p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.sellos .intro{grid-template-columns:1fr}.slist{grid-template-columns:repeat(2,minmax(0,1fr))}.seal:nth-child(2){border-right:0}.seal:nth-child(3){padding-left:0}.seal{border-bottom:1px solid var(--line)}}
+@media(max-width:480px){.slist{grid-template-columns:1fr}.seal,.seal+.seal{padding-left:0;border-right:0}}
+</style>
+<section class="sellos wrap" id="sellos">
+  <div class="intro">
+    <h2>Cada página lleva un sello que dice de dónde viene</h2>
+    <p>La historieta mezcla tres cosas: lo que cuenta la tradición, lo que imaginamos y lo que dicen los historiadores. Para que nadie las confunda, cada viñeta lleva uno de estos cuatro sellos. En la sección de escenas puedes usarlos como filtro.</p>
+  </div>
+  <div class="slist">
+    <div class="seal"><img src="img/sello-leyenda.png" width="64" height="64" alt=""><h3>Leyenda</h3><p>Lo que cuenta la tradición, recogida en una crónica de 1604 escrita en Trujillo por un autor desconocido.</p></div>
+    <div class="seal"><img src="img/sello-adaptado.png" width="64" height="64" alt=""><h3>Adaptado</h3><p>Parte de un dato real, pero lo cuenta de forma sencilla para que lo entiendan niñas y niños de 6 a 9 años.</p></div>
+    <div class="seal"><img src="img/sello-creado.png" width="64" height="64" alt=""><h3>Creado por nosotros</h3><p>Fruto de la imaginación del equipo, para contar mejor la historia y hacerla más divertida.</p></div>
+    <div class="seal"><img src="img/sello-historico.png" width="64" height="64" alt=""><h3>Hecho histórico</h3><p>Datos reales que encontramos en las fuentes de historia y arqueología, con su referencia al pie.</p></div>
+  </div>
+</section>
+
+<style>
+.cron{background:var(--roja);color:var(--crema)}
+.cron .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:clamp(56px,8vw,96px)}
+.cron blockquote{margin:0 0 26px;font-size:clamp(26px,3.2vw,38px);font-weight:600;font-style:italic;line-height:1.2;color:#fff}
+.cron blockquote cite{display:block;font-size:14px;font-style:normal;font-weight:500;margin-top:14px;color:#F1DAB6cc}
+.cron p{color:#F1DAB6e6}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:#F1DAB640}
+.tl li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:10px 0;position:relative}
+.tl li::after{content:"";position:absolute;left:57px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--oro)}
+.tl li.on::after{background:var(--fucsia);box-shadow:0 0 0 4px #F72F5355}
+.tl time{font-weight:700;font-size:15px;text-align:right;padding-right:22px;color:var(--oro);white-space:nowrap}
+.tl li.on time{color:#fff}
+.tl b{display:block;font-size:16px;color:#fff}
+.tl span{font-size:14px;color:#F1DAB6cc}
+@media(max-width:860px){.cron .wrap{grid-template-columns:1fr}}
+</style>
+<section class="cron" id="cronica">
+  <div class="wrap">
+    <div>
+      <h2 style="margin-bottom:26px">Lo que dice la crónica de 1604</h2>
+      <blockquote>«No se sabe de adonde huviese venido este…»<cite>Crónica anónima de Trujillo, 1604 (ortografía original)</cite></blockquote>
+      <p>Casi todo lo que sabemos de Tacaynamo viene de un solo documento: una crónica anónima escrita en Trujillo en 1604, que el historiador Rubén Vargas Ugarte publicó como «Relación de Taycanamo». Cuenta que llegó por mar en una balsa de palos, que dijo haber sido enviado a gobernar desde la otra parte del mar, que usaba polvos amarillos en sus ceremonias y vestía paños de algodón, y que su hijo Guacricur lo sucedió.</p>
+      <p>Eso es todo. No dice cómo se ganó al pueblo, ni cómo eligió el lugar de la ciudad, ni nada sobre perros. Ese silencio es el espacio donde trabaja la historieta, y por eso cada parte lleva su sello.</p>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:18px">Una línea de tiempo para ubicarse</h3>
+      <ol class="tl">
+        <li><time>c. 900</time><div><b>Surge Chimor en el valle de Moche</b><span>La cultura chimú crece sobre la herencia mochica.</span></div></li>
+        <li class="on"><time>s. XIV</time><div><b>Tacaynamo, según la leyenda</b><span>Se le atribuye la fundación de la dinastía y de Chan Chan. Las fechas son estimadas.</span></div></li>
+        <li><time>c. 1375</time><div><b>Chimor se expande al norte</b><span>Bajo Ñancenpinco conquista la región de Lambayeque.</span></div></li>
+        <li><time>c. 1470</time><div><b>Conquista inca</b><span>Túpac Yupanqui vence a Minchançaman, último señor independiente.</span></div></li>
+        <li class="on"><time>1604</time><div><b>Se escribe la crónica anónima</b><span>Recoge la tradición de Tacaynamo en Trujillo.</span></div></li>
+        <li><time>1986</time><div><b>Chan Chan, Patrimonio Mundial</b><span>La UNESCO la inscribe el 28 de noviembre.</span></div></li>
+        <li><time>2001</time><div><b>El perro sin pelo, patrimonio</b><span>Reconocido como Patrimonio Cultural de la Nación.</span></div></li>
+        <li class="on"><time>2026</time><div><b>Katikil Estudio publica la historieta</b><span>Proyecto editorial para niñas y niños de 6 a 9 años.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.escenas{padding-block:clamp(56px,8vw,96px) 40px}
+.escenas .intro{max-width:760px;margin-bottom:28px}
+.escenas .intro p{color:var(--soft);font-size:17px;margin-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:4px}
+.acts b{color:var(--ink)}
+.filter{position:sticky;top:64px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:8px}
+.filter .wrap{display:flex;align-items:center;gap:8px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.filter p{flex:none;margin:0 6px 0 0;font-size:14px;font-weight:600}
+.fb{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 6px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 14px Poppins,sans-serif;cursor:pointer}
+.fb img{width:32px;height:32px}
+.fb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb.all{padding-left:16px}
+.scene{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--line);transition:opacity .25s}
+.scene:nth-of-type(even) .pic{order:2}
+.pic{all:unset;cursor:zoom-in;align-self:start;position:sticky;top:140px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -22px #2A160999}
+.pic:focus-visible{outline:3px solid var(--fucsia);outline-offset:4px}
+.pic img{transition:transform .4s}
+.pic:hover img{transform:scale(1.02)}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--fucsia);color:#fff;font-weight:800;font-size:22px}
+.seals{display:flex;gap:4px}
+.scene h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.015em;margin-bottom:12px}
+.que{font-size:16.5px}
+.txt h4{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.adap{border-left:3px solid var(--oro);padding:2px 0 2px 16px;margin:18px 0}
+.adap p{font-size:15px;color:var(--soft);margin:0}
+.hist{background:var(--tierra);color:var(--crema);border-radius:14px;padding:18px 20px;margin:18px 0}
+.hist h4{color:#fff}
+.hist p{font-size:15px;margin:0 0 8px}
+.hist .src{font-size:13px;color:#F1DAB6b3;margin:0}
+.ask{font-size:15px;font-style:italic;font-weight:600;margin:16px 0 0}
+.ask span{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--soft)}
+.scenes.f .scene.off{opacity:.22}
+.scenes.f-historico .hist{box-shadow:0 0 0 3px var(--fucsia)}
+.scenes.f-adaptado .adap,.scenes.f-creado .adap,.scenes.f-leyenda .adap{border-left-color:var(--fucsia)}
+.empty{display:none}
+@media(max-width:860px){.scene{grid-template-columns:1fr}.scene:nth-of-type(even) .pic{order:0}.pic{position:static}}
+</style>
+<section class="escenas" id="escenas">
+  <div class="wrap intro">
+    <h2>Las 17 escenas, una por una</h2>
+    <p>Para cada página: qué pasa, cómo se adaptó y, cuando hay un dato real detrás, lo que dicen las fuentes. Al final de cada una dejamos una pregunta para leer en familia o en el aula. Toca la imagen para verla en grande.</p>
+    <div class="acts"><span><b>Acto 1, págs. 1 a 5:</b> el viaje y la llegada</span><span><b>Acto 2, págs. 6 a 10:</b> trabajar juntos</span><span><b>Acto 3, págs. 11 a 17:</b> Chan Chan y el paso del tiempo</span></div>
+  </div>
+  <div class="filter" role="group" aria-label="Filtrar escenas por sello">
+    <div class="wrap">
+      <p>Resaltar:</p>
+      <button class="fb all" data-f="" aria-pressed="true">Todas</button>
+      <button class="fb" data-f="leyenda" aria-pressed="false"><img src="img/sello-leyenda.png" alt="">Leyenda</button>
+      <button class="fb" data-f="adaptado" aria-pressed="false"><img src="img/sello-adaptado.png" alt="">Adaptado</button>
+      <button class="fb" data-f="creado" aria-pressed="false"><img src="img/sello-creado.png" alt="">Creado</button>
+      <button class="fb" data-f="historico" aria-pressed="false"><img src="img/sello-historico.png" alt="">Histórico</button>
+    </div>
+  </div>
+  <div class="wrap scenes" id="scenes">
+<article class="scene" id="p1" data-seals="leyenda creado">
+  <button class="pic" data-i="0" aria-label="Ampliar la página 1">
+    <img src="img/pag-03.jpg" width="1241" height="877" loading="lazy" alt="Página 1 de la historieta: Una tierra al otro lado del mar">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">1</span><div class="seals"><img src="img/sello-leyenda.png" width="34" height="34" alt="Leyenda" title="Leyenda"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>Una tierra al otro lado del mar</h3>
+    <p class="que">En una playa al atardecer, Tacaynamo mira el mar junto a sus perros Tuki y Pipo. La balsa ya está lista para zarpar.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>El cartucho repite la tradición casi tal como la conserva la crónica: un joven enviado a gobernar una tierra nueva, de quien nadie sabe quién lo mandó ni de dónde vino. Los perros, el atardecer y la frase «¡Me espera una tierra nueva!» los puso el equipo para que el lector conozca al héroe antes del viaje.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>La crónica anónima de 1604, escrita en Trujillo, cuenta que Tacaynamo dio a entender que era un gran señor y que lo habían enviado a gobernar esta tierra desde la otra parte del mar. Su origen nunca se aclara: ese misterio es parte de la leyenda, no un olvido de la historieta.</p><p class="src">Fuente: Crónica anónima de 1604, transcrita por Vargas Ugarte (fragmento citado por Holm); Kauffmann Doig.</p></div>
+    <p class="ask"><span>Para conversar</span>¿Cómo se siente alguien que llega a un lugar donde nadie lo conoce?</p>
+  </div>
+</article>
+<article class="scene" id="p2" data-seals="adaptado creado">
+  <button class="pic" data-i="1" aria-label="Ampliar la página 2">
+    <img src="img/pag-04.jpg" width="1241" height="877" loading="lazy" alt="Página 2 de la historieta: La ofrenda y la noche en el mar">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">2</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>La ofrenda y la noche en el mar</h3>
+    <p class="que">Tacaynamo deja caer polvos amarillos sobre las olas y pide al mar que los cuide. De noche, bajo una luna enorme, la balsa avanza con los tres a bordo y unos delfines saltan cerca.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La crónica menciona los polvos amarillos que Tacaynamo usaba en sus ceremonias; convertirlos en una ofrenda al mar es una decisión del equipo. Los delfines y la frase «¡Pasito a pasito, la luna nos guía!» son inventados. La frase regresa en la última página y la luna llena anuncia el papel que la luna tendrá más adelante.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Los polvos amarillos y los paños de algodón con que se vestía son dos de los pocos detalles concretos que la crónica da sobre él.</p><p class="src">Fuente: Crónica anónima de 1604, fragmento transcrito por Vargas Ugarte.</p></div>
+    <p class="ask"><span>Para conversar</span>¿Qué le pedirías tú al mar antes de un viaje largo?</p>
+  </div>
+</article>
+<article class="scene" id="p3" data-seals="creado historico">
+  <button class="pic" data-i="2" aria-label="Ampliar la página 3">
+    <img src="img/pag-05.jpg" width="1241" height="877" loading="lazy" alt="Página 3 de la historieta: ¡Toc! La llegada">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">3</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>¡Toc! La llegada</h3>
+    <p class="que">La corriente empuja la balsa contra unas rocas. Tuki y Pipo ladran y saltan sobre Tacaynamo hasta despertarlo: han llegado a una tierra nueva.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>El choque y el rescate de los perros son ficción, pensada para que los niños sientan el viaje. El recuadro «¿Sabías que…?» separa lo que sí dice la fuente. En el dibujo la embarcación se parece a un caballito de totora con vela; la crónica habla de una balsa de palos, y así lo dice Tacaynamo en la página 5.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>La crónica afirma que llegó por mar en una balsa de palos. El lugar exacto es discutido: unas lecturas lo sitúan en el valle de Moche y otras más al norte, en Pacasmayo. Por eso la historieta no nombra la playa.</p><p class="src">Fuente: Crónica anónima 1604, citada por Kauffmann Doig; registro de fuentes del guion v3.</p></div>
+    <p class="ask"><span>Para conversar</span>¿Quién cuidó a Tacaynamo mientras dormía?</p>
+  </div>
+</article>
+<article class="scene" id="p4" data-seals="creado">
+  <button class="pic" data-i="3" aria-label="Ampliar la página 4">
+    <img src="img/pag-06.jpg" width="1241" height="877" loading="lazy" alt="Página 4 de la historieta: Un pueblo sin balsas">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">4</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>Un pueblo sin balsas</h3>
+    <p class="que">Desde una duna, Tacaynamo ve a un pueblo reunido junto a sus balsas rotas. El Anciano se pregunta cómo pescarán. Tacaynamo ofrece ayuda y los guerreros lo miran con desconfianza.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>Las fuentes no explican cómo Tacaynamo llegó a gobernar. El equipo inventó un problema que un niño de 6 años entiende al instante: sin balsas no hay pesca, y sin pesca no hay comida. A partir de aquí empieza la parte creada de la historia.</p></div>
+    
+    <p class="ask"><span>Para conversar</span>¿Qué le pasaba al pueblo?</p>
+  </div>
+</article>
+<article class="scene" id="p5" data-seals="adaptado creado">
+  <button class="pic" data-i="4" aria-label="Ampliar la página 5">
+    <img src="img/pag-07.jpg" width="1241" height="877" loading="lazy" alt="Página 5 de la historieta: ¿Un forastero?">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">5</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>¿Un forastero?</h3>
+    <p class="que">El Guerrero Jefe cruza los brazos y duda del recién llegado. El pueblo murmura. Tacaynamo cuenta que cruzó el mar en una balsa de palos y el Anciano decide darle una oportunidad.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La desconfianza es ficción, pero la frase de Tacaynamo pone en boca del personaje el dato de la crónica. Los diálogos cortos (máximo 12 palabras por globo) siguen las reglas del guion para lectores de 6 a 9 años.</p></div>
+    
+    <p class="ask"><span>Para conversar</span>¿Por qué dudaban de él?</p>
+  </div>
+</article>
+<article class="scene" id="p6" data-seals="creado">
+  <button class="pic" data-i="5" aria-label="Ampliar la página 6">
+    <img src="img/pag-08.jpg" width="1241" height="877" loading="lazy" alt="Página 6 de la historieta: La ola">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">6</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>La ola</h3>
+    <p class="que">Una ola gigante arrastra los palos hacia el mar. Tacaynamo los sujeta con una soga mientras Tuki y Pipo jalan un tronco hacia la arena. «¡Todos juntos! ¡Amarremos los palos!»</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>Es la página de acción: onomatopeyas grandes (¡WOOSH!, ¡ZUUM!, ¡GRRR!) y pocas palabras. Aquí Tacaynamo demuestra con hechos lo que dijo en la página anterior.</p></div>
+    
+    <p class="ask"><span>Para conversar</span>¿Cómo ayudó Tacaynamo al pueblo?</p>
+  </div>
+</article>
+<article class="scene" id="p7" data-seals="creado historico">
+  <button class="pic" data-i="6" aria-label="Ampliar la página 7">
+    <img src="img/pag-09.jpg" width="1241" height="877" loading="lazy" alt="Página 7 de la historieta: Muchas totoras juntas">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">7</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Muchas totoras juntas</h3>
+    <p class="que">Tacaynamo enseña a atar manojos de totora bien apretados. Todo el pueblo empuja la nueva balsa al agua: «Una totora sola se rompe. Muchas juntas no.»</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La enseñanza y el trabajo en equipo son del equipo; la técnica que se muestra es real. La moraleja usa un objeto que los niños del norte pueden ver hoy en la playa.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Los caballitos de totora se hacen con manojos de esta planta atados con fuerza. Los chimú los usaban para pescar, transportarse y llegar a las islas guaneras, y podían cargar hasta unos 100 kg. Hay cerámica con caballitos de unos mil años de antigüedad, y la tradición sigue viva en Huanchaco, donde se aprende de padres a hijos.</p><p class="src">Fuente: BCRP, Museo Central: cartilla «Caballito de totora»; Smithsonian Folklife Festival 2015.</p></div>
+    <p class="ask"><span>Para conversar</span>¿Alguna vez viste un caballito de totora?</p>
+  </div>
+</article>
+<article class="scene" id="p8" data-seals="creado">
+  <button class="pic" data-i="7" aria-label="Ampliar la página 8">
+    <img src="img/pag-10.jpg" width="1241" height="877" loading="lazy" alt="Página 8 de la historieta: Juntos hacemos más">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">8</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>Juntos hacemos más</h3>
+    <p class="que">El Guerrero Jefe se acerca a Tacaynamo frente a la balsa terminada. Tacaynamo le responde que cada uno sabe algo distinto y que juntos hacen más. Se dan la mano.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La reconciliación es inventada. El apretón de manos en primer plano cierra el conflicto sin necesidad de texto: es la imagen que el niño recuerda de este capítulo.</p></div>
+    
+    <p class="ask"><span>Para conversar</span>¿Qué cambió en el Guerrero Jefe?</p>
+  </div>
+</article>
+<article class="scene" id="p9" data-seals="adaptado historico">
+  <button class="pic" data-i="8" aria-label="Ampliar la página 9">
+    <img src="img/pag-11.jpg" width="1241" height="877" loading="lazy" alt="Página 9 de la historieta: ¿Quieres guiarnos?">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">9</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>¿Quieres guiarnos?</h3>
+    <p class="que">Con las balsas nuevas, los pescadores vuelven con las redes llenas. El Anciano le dice a Tacaynamo que les enseñó a trabajar juntos y le pide que los guíe. Tacaynamo se emociona.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La elección por mérito es una adaptación: la crónica solo dice que vino a gobernar. El equipo la convierte en algo que el pueblo decide, para que el mensaje sea que un líder se gana la confianza.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Los pescadores chimú salían al mar en caballitos de totora y también en balsas hechas de troncos. La pesca, junto con la agricultura, sostenía la economía del reino.</p><p class="src">Fuente: Huisa Dávila (2014); Gonzáles Mattos (2001).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Por qué lo eligieron para guiar al pueblo?</p>
+  </div>
+</article>
+<article class="scene" id="p10" data-seals="adaptado historico">
+  <button class="pic" data-i="9" aria-label="Ampliar la página 10">
+    <img src="img/pag-12.jpg" width="1241" height="877" loading="lazy" alt="Página 10 de la historieta: ¡Chimor Capac!">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">10</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>¡Chimor Capac!</h3>
+    <p class="que">Tacaynamo acepta: «¡Será un honor!». El pueblo levanta los brazos y lo aclama. El joven que cruzó el mar se convierte en Chimor Capac, el señor de Chimor.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La escena de celebración es inventada; el título no. Es el puente entre la parte creada (págs. 4 a 9) y la parte que vuelve a la leyenda (Chan Chan y la dinastía).</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Las crónicas llaman a Tacaynamo Chimor Capac, el título que recibían los gobernantes del reino de Chimor. Lo que se sabe de esos señores proviene sobre todo de la crónica de 1604, publicada como «Relación de Taycanamo».</p><p class="src">Fuente: Crónica anónima de 1604, citada por Kauffmann Doig y por Huisa Dávila (2014).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Qué significa para ti ser un buen líder?</p>
+  </div>
+</article>
+<article class="scene" id="p11" data-seals="adaptado creado">
+  <button class="pic" data-i="10" aria-label="Ampliar la página 11">
+    <img src="img/pag-13.jpg" width="1241" height="877" loading="lazy" alt="Página 11 de la historieta: La señal de la luna">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">11</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"></div></div>
+    <h3>La señal de la luna</h3>
+    <p class="que">De noche, Tacaynamo se pregunta dónde levantarán la ciudad. La Sacerdotisa pide una señal a la luna y un rayo de luz cae sobre una pampa frente al mar. «¡Allí!»</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>El cartucho lo dice claramente: «En nuestra historia, la luna les mostró dónde construir». La señal es ficción, pero se apoya en un dato real: la importancia de la luna para los chimú. El tocado de media luna de la Sacerdotisa también tiene base histórica.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>La media luna aparece en buena parte de la joyería chimú, asociada a Si, la divinidad lunar.</p><p class="src">Fuente: National Gallery of Australia, catálogo de la exposición Inca (piezas del Museo Larco).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Por qué crees que eligieron la luna para dar la señal?</p>
+  </div>
+</article>
+<article class="scene" id="p12" data-seals="leyenda historico">
+  <button class="pic" data-i="11" aria-label="Ampliar la página 12">
+    <img src="img/pag-14.jpg" width="1241" height="877" loading="lazy" alt="Página 12 de la historieta: Adobe por adobe: Chan Chan">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">12</span><div class="seals"><img src="img/sello-leyenda.png" width="34" height="34" alt="Leyenda" title="Leyenda"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Adobe por adobe: Chan Chan</h3>
+    <p class="que">Todo el pueblo amasa barro y levanta muros. Tacaynamo anima a todos: «¡Adobe por adobe, juntos lograremos grandes cosas!». La muralla queda decorada con relieves de peces y olas.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>La fundación de Chan Chan por Tacaynamo se presenta como leyenda («Cuenta la leyenda que…»), sin magia ni construcción instantánea. Los relieves de peces y olas del muro sí tienen modelo real.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Chan Chan fue la capital del reino chimú y llegó a cubrir unos 20 km²: la ciudad de barro más grande de la América prehispánica. La UNESCO la declaró Patrimonio de la Humanidad el 28 de noviembre de 1986, y ese mismo año la incluyó en su lista de sitios en peligro. Sus muros tienen frisos de barro con olas, peces, aves marinas y redes de pesca, que todavía pueden verse en el conjunto Nik An (antes llamado Tschudi).</p><p class="src">Fuente: UNESCO, Lista del Patrimonio Mundial n.º 366; Gonzáles (2001); Tavera Vega (s. f.); La Ruta Chimú.</p></div>
+    <p class="ask"><span>Para conversar</span>¿Qué construyeron Tacaynamo y su pueblo?</p>
+  </div>
+</article>
+<article class="scene" id="p13" data-seals="adaptado historico">
+  <button class="pic" data-i="12" aria-label="Ampliar la página 13">
+    <img src="img/pag-15.jpg" width="1241" height="877" loading="lazy" alt="Página 13 de la historieta: Cada uno con su oficio">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">13</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Cada uno con su oficio</h3>
+    <p class="que">En la ciudad, una ceramista muestra su vasija negra y brillante, un orfebre martilla una lámina de metal y una tejedora trabaja en su telar. Tacaynamo y Pipo pasean contentos.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>Los oficios son reales; los diálogos y la escena, adaptados. Las herramientas y la ropa quedaron pendientes de validar con el especialista.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>El brillo negro de la cerámica chimú se lograba cociendo las piezas en hornos cerrados, sin oxígeno. Los orfebres de Chan Chan produjeron más objetos de metal que cualquier otra cultura peruana: trabajaron oro, cobre y tumbaga, pero sobre todo plata. Los tejidos usaban algodón y fibra de camélido.</p><p class="src">Fuente: Metropolitan Museum of Art, «Ancient Andean Metalworking»; National Gallery of Australia; Smarthistory.</p></div>
+    <p class="ask"><span>Para conversar</span>Si vivieras en Chan Chan, ¿qué oficio te gustaría tener?</p>
+  </div>
+</article>
+<article class="scene" id="p14" data-seals="adaptado historico">
+  <button class="pic" data-i="13" aria-label="Ampliar la página 14">
+    <img src="img/pag-16.jpg" width="1241" height="877" loading="lazy" alt="Página 14 de la historieta: Un pescado por una vasija">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">14</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Un pescado por una vasija</h3>
+    <p class="que">En la plaza hay puestos de intercambio. Un pescador cambia un pescado por una vasija y unos niños juegan con Tuki y Pipo. «Todos dan lo que saben hacer. ¡A nadie le falta nada!»</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>El trueque se cuenta con un ejemplo concreto que el niño puede imitar. La vasija del intercambio tiene asa estribo, una forma característica de la cerámica del norte.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Los chimú combinaban agricultura, pesca, artesanía y comercio, en gran parte por trueque.</p><p class="src">Fuente: Gonzáles Mattos (2001).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Qué cambiarías tú y por qué?</p>
+  </div>
+</article>
+<article class="scene" id="p15" data-seals="adaptado historico">
+  <button class="pic" data-i="14" aria-label="Ampliar la página 15">
+    <img src="img/pag-17.jpg" width="1241" height="877" loading="lazy" alt="Página 15 de la historieta: Gracias, luna">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">15</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Gracias, luna</h3>
+    <p class="que">Frente a un templo con una luna en relieve, la Sacerdotisa ofrece frutos de la tierra. Tacaynamo agradece a la luna por haberlos guiado.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>El templo, el relieve y la ofrenda son interpretación visual del equipo y deben validarse. Lo que sí es dato es el lugar central de la luna.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>La luna, llamada Si, era la divinidad más importante para los chimú. A diferencia de los incas, la consideraban más poderosa que el sol, y las ofrendas tenían un papel central en sus ritos.</p><p class="src">Fuente: Gonzáles (2001); Kauffmann Doig (1962).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Por qué la luna era tan importante para el pueblo?</p>
+  </div>
+</article>
+<article class="scene" id="p16" data-seals="adaptado creado historico">
+  <button class="pic" data-i="15" aria-label="Ampliar la página 16">
+    <img src="img/pag-18.jpg" width="1241" height="877" loading="lazy" alt="Página 16 de la historieta: Pasaron muchos años">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">16</span><div class="seals"><img src="img/sello-adaptado.png" width="34" height="34" alt="Adaptado" title="Adaptado"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Pasaron muchos años</h3>
+    <p class="que">Una franja de lunas marca el paso del tiempo. Tacaynamo, ya anciano, coloca su tocado en la cabeza de su hijo Guacricur: «Hijo, cuida de nuestro pueblo». Tuki y Pipo, viejitos, duermen a sus pies.</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>Las fases de la luna explican el tiempo sin palabras. Los perros envejecidos son una invención del equipo; el sucesor, no.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>Según la crónica de 1604, Guacricur fue hijo y sucesor de Tacaynamo. La misma crónica sigue la línea de gobernantes hasta Minchançaman, que fue vencido por el inca Túpac Yupanqui hacia 1470, cuando Chimor pasó a formar parte del imperio inca.</p><p class="src">Fuente: Crónica anónima 1604, citada por Kauffmann Doig (1962); Gonzáles (2001).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Quién siguió cuidando al pueblo?</p>
+  </div>
+</article>
+<article class="scene" id="p17" data-seals="creado historico">
+  <button class="pic" data-i="16" aria-label="Ampliar la página 17">
+    <img src="img/pag-19.jpg" width="1241" height="877" loading="lazy" alt="Página 17 de la historieta: Tuki y Pipo en cerámica">
+  </button>
+  <div class="txt">
+    <div class="head"><span class="num">17</span><div class="seals"><img src="img/sello-creado.png" width="34" height="34" alt="Creado por nosotros" title="Creado por nosotros"><img src="img/sello-historico.png" width="34" height="34" alt="Hecho histórico" title="Hecho histórico"></div></div>
+    <h3>Tuki y Pipo en cerámica</h3>
+    <p class="que">Cuando Tuki y Pipo se despiden, los artesanos modelan su recuerdo en cerámica negra. Tacaynamo los mira desde su asiento y repite: «¡Pasito a pasito, la luna nos guía!»</p>
+    <div class="adap" data-s="adaptado creado leyenda"><h4>Cómo se adaptó</h4><p>El final es creación del equipo y cierra el círculo que abrió la página 2. La idea de recordar a los perros en cerámica comparte origen con la historieta «Nación Chimú» de Luis Fox, que se cita como referencia de lectura.</p></div>
+    <div class="hist" data-s="historico"><h4><img src="img/sello-historico.png" width="22" height="22" alt="">Lo histórico, reforzado</h4><p>El final inventado tiene un fondo real: el perro sin pelo del Perú aparece representado en la cerámica de varias culturas antiguas, entre ellas la chimú. El Ministerio de Cultura documenta una pieza de estilo chimú-inca que muestra una perra amamantando a sus cachorros. Desde el 22 de octubre de 2001 esta raza es Patrimonio Cultural de la Nación.</p><p class="src">Fuente: Ministerio de Cultura, catálogo «Perro peruano sin pelo» (2021); Andina (2021).</p></div>
+    <p class="ask"><span>Para conversar</span>¿Qué les pasó a Tuki y Pipo? ¿Qué nos enseña la historia?</p>
+  </div>
+</article>
+  </div>
+</section>
+
+<style>
+.hz{background:var(--paper);padding-block:clamp(56px,8vw,96px)}
+.hz .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.hz .intro p{color:var(--soft);font-size:17px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:22%}
+td a{display:inline-block;font-weight:600;text-decoration:none;background:var(--fucsia);color:#fff;border-radius:99px;padding:1px 9px;margin:0 4px 4px 0;font-size:13px}
+td.s{font-size:13px;color:var(--soft);width:24%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:56px}
+.two h3{font-size:22px;margin-bottom:14px}
+.two ul{margin:0;padding-left:20px}
+.two li{margin-bottom:10px;font-size:15px}
+.two .muted{color:var(--soft);font-size:15px}
+@media(max-width:860px){.hz .intro,.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5rem;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:6rem;margin-inline-start:-6.5rem;font-size:12px;font-weight:600;color:var(--soft)}}
+</style>
+<section class="hz" id="historia">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Lo histórico, reforzado</h2>
+      <p>Todo lo que en la historieta es explícitamente histórico, reunido en un solo lugar y con más contexto del que cabe en un recuadro. Los números rosados llevan a la escena donde aparece.</p>
+    </div>
+    <table class="stack">
+      <thead><tr><th>Elemento</th><th>Lo que dicen las fuentes</th><th>Fuente</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Elemento">Tacaynamo y su llegada por mar<br><a href="#p1">1</a><a href="#p3">3</a><a href="#p5">5</a></td><td data-l="Qué dicen">Llegó en una balsa de palos, dijo venir a gobernar desde la otra parte del mar y nadie supo de dónde salió. Se le recuerda como fundador de la dinastía chimú.</td><td class="s" data-l="Fuente">Crónica anónima de 1604, citada por Kauffmann Doig (1962); Vargas Ugarte</td></tr>
+        <tr><td data-l="Elemento">Polvos amarillos y paños de algodón<br><a href="#p2">2</a></td><td data-l="Qué dicen">La crónica los menciona como parte de sus ceremonias y de su vestimenta. La ofrenda al mar es adaptación.</td><td class="s" data-l="Fuente">Fragmento de la crónica transcrito por Vargas Ugarte</td></tr>
+        <tr><td data-l="Elemento">Lugar de llegada<br><a href="#p3">3</a></td><td data-l="Qué dicen">Es discutido: unas versiones apuntan al valle de Moche y otras a Pacasmayo. La historieta no lo nombra a propósito.</td><td class="s" data-l="Fuente">Kauffmann Doig; versión del obispo Carlos Marcelo Corne</td></tr>
+        <tr><td data-l="Elemento">Caballitos de totora<br><a href="#p7">7</a><a href="#p9">9</a></td><td data-l="Qué dicen">Embarcaciones de manojos de totora usadas por los chimú (c. 900–1470) para pescar, transportarse y llegar a las islas guaneras. Siguen en uso en Huanchaco.</td><td class="s" data-l="Fuente">BCRP, Museo Central; Smithsonian (2015); Huisa Dávila (2014)</td></tr>
+        <tr><td data-l="Elemento">Chimor Capac<br><a href="#p10">10</a></td><td data-l="Qué dicen">Título que las crónicas dan a Tacaynamo y a los gobernantes del reino de Chimor.</td><td class="s" data-l="Fuente">Crónica de 1604; Huisa Dávila (2014)</td></tr>
+        <tr><td data-l="Elemento">La luna, Si<br><a href="#p11">11</a><a href="#p15">15</a></td><td data-l="Qué dicen">Principal divinidad chimú, considerada más poderosa que el sol. La media luna es frecuente en su orfebrería.</td><td class="s" data-l="Fuente">Gonzáles (2001); Kauffmann Doig (1962); NGA</td></tr>
+        <tr><td data-l="Elemento">Chan Chan<br><a href="#p12">12</a></td><td data-l="Qué dicen">Capital chimú de unos 20 km², la mayor ciudad de barro de la América prehispánica. Patrimonio Mundial y en peligro desde 1986. Su fundación por Tacaynamo es leyenda.</td><td class="s" data-l="Fuente">UNESCO n.º 366; Gonzáles (2001); Tavera Vega</td></tr>
+        <tr><td data-l="Elemento">Frisos de peces y olas<br><a href="#p12">12</a></td><td data-l="Qué dicen">Los muros de Chan Chan tienen relieves de barro con olas, peces, aves marinas y redes, visibles en el conjunto Nik An (Tschudi).</td><td class="s" data-l="Fuente">La Ruta Chimú; Gutiérrez (UPAO); CyArk</td></tr>
+        <tr><td data-l="Elemento">Cerámica negra, orfebrería y tejido<br><a href="#p13">13</a><a href="#p14">14</a></td><td data-l="Qué dicen">Cerámica negra brillante cocida en hornos cerrados; metalurgia de oro, cobre, tumbaga y sobre todo plata; tejidos de algodón y fibra de camélido.</td><td class="s" data-l="Fuente">The Met; NGA; Smarthistory</td></tr>
+        <tr><td data-l="Elemento">Trueque<br><a href="#p14">14</a></td><td data-l="Qué dicen">La economía combinaba agricultura, pesca, artesanía y comercio, en buena parte por intercambio.</td><td class="s" data-l="Fuente">Gonzáles (2001)</td></tr>
+        <tr><td data-l="Elemento">Guacricur y la dinastía<br><a href="#p16">16</a></td><td data-l="Qué dicen">Hijo y sucesor de Tacaynamo. La línea de gobernantes llega hasta Minchançaman, vencido por los incas hacia 1470.</td><td class="s" data-l="Fuente">Crónica de 1604; Kauffmann Doig (1962); Gonzáles (2001)</td></tr>
+        <tr><td data-l="Elemento">Perro sin pelo<br><a href="#p17">17</a></td><td data-l="Qué dicen">Representado en la cerámica de varias culturas antiguas, chimú incluida. Patrimonio Cultural de la Nación desde el 22 de octubre de 2001.</td><td class="s" data-l="Fuente">Ministerio de Cultura (2021); Andina</td></tr>
+      </tbody>
+    </table>
+
+    <div class="two">
+      <div>
+        <h3>Lo que dejamos fuera a propósito</h3>
+        <p class="muted">Circulan versiones de la leyenda con detalles que no encontramos en fuentes confiables. No los usamos:</p>
+        <ul>
+          <li>Que los perros fueran seres sagrados con poderes curativos o guardianes del palacio (solo aparece en sitios escolares y redes sociales).</li>
+          <li>Que Chan Chan apareciera de forma mágica o de un día para otro. Las fuentes la presentan como leyenda de fundación, sin nada sobrenatural.</li>
+          <li>Una balsa con incrustaciones de oro o un séquito de soldados, detalles de algunas versiones populares que no están en la crónica.</li>
+          <li>Nombres de lugares reales dentro de la ficción. Solo Chan Chan aparece en la narración; los demás lugares van en los recuadros.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que inventamos, y por qué</h3>
+        <ul>
+          <li><b>Tuki y Pipo.</b> Dos perros sin pelo, propios del equipo, que acompañan al lector y muestran emociones sin palabras.</li>
+          <li><b>El pueblo sin balsas.</b> Las fuentes no dicen cómo llegó a gobernar; un problema concreto lo hace comprensible.</li>
+          <li><b>El Anciano, el Guerrero Jefe y la Sacerdotisa.</b> Personajes ficticios que dan voz al pueblo.</li>
+          <li><b>La señal de la luna.</b> Ficción declarada en el cartucho, apoyada en la importancia real de la luna.</li>
+          <li><b>El recuerdo en cerámica.</b> Un final propio con fondo real: el perro sin pelo sí aparece en la cerámica chimú.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{background:var(--verde);color:var(--crema);padding-block:clamp(56px,8vw,96px);position:relative;overflow:hidden}
+.res h2{max-width:16em;margin-bottom:36px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-bottom:56px}
+.vals h3{font-size:26px;color:var(--oro);margin-bottom:8px}
+.vals p{color:#F1DAB6e6;font-size:15px;margin:0}
+.go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.go h3{font-size:20px;margin-bottom:12px;color:#fff}
+.go ul{margin:0;padding-left:20px}
+.go li{margin-bottom:10px;font-size:15px;color:#F1DAB6e6}
+.res .bird{position:absolute;right:3%;bottom:-10px;width:200px;opacity:.14;pointer-events:none}
+@media(max-width:860px){.vals,.go{grid-template-columns:1fr}}
+</style>
+<section class="res" id="rescatar">
+  <img class="bird" src="img/motivo-algarrobo.png" alt="">
+  <div class="wrap">
+    <h2>Qué se puede rescatar de la historia</h2>
+    <div class="vals">
+      <div><h3>Valentía</h3><p>Tacaynamo cruza el mar sin saber qué encontrará y se lanza contra la ola para salvar los palos (págs. 1 a 6).</p></div>
+      <div><h3>Respeto</h3><p>El forastero no se impone: escucha, ofrece ayuda y acepta la mano del que dudó de él (págs. 4 a 8).</p></div>
+      <div><h3>Trabajo en equipo</h3><p>Una totora sola se rompe; muchas juntas, no. La misma idea levanta Chan Chan adobe por adobe (págs. 7 y 12).</p></div>
+    </div>
+    <div class="go">
+      <div>
+        <h3>Para después de leer</h3>
+        <ul>
+          <li>Buscar los cuatro sellos en cada página y contar cuántas escenas son leyenda, cuántas creadas y cuántas tienen un dato histórico.</li>
+          <li>Ordenar los acontecimientos principales: el viaje, el pueblo sin balsas, la ola, la elección, Chan Chan y el final.</li>
+          <li>Responder juntos la pregunta final: ¿qué nos enseña la historia? Juntos se construye un hogar.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Para visitar en Trujillo</h3>
+        <ul>
+          <li><b>Chan Chan</b> y su museo de sitio: los frisos de peces y olas del conjunto Nik An son los que inspiraron el muro de la página 12.</li>
+          <li><b>Huanchaco</b>: los pescadores todavía salen al mar en caballitos de totora, como en las páginas 7 y 9.</li>
+          <li>Los perros sin pelo que cuidan varios sitios arqueológicos del norte, parientes reales de Tuki y Pipo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding-block:clamp(48px,7vw,80px) 40px}
+.foot .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:clamp(24px,5vw,72px)}
+.foot .logo{width:200px}
+.foot h3{font-size:18px;margin-bottom:12px}
+.foot p,.foot li{font-size:14px;color:var(--soft)}
+.foot ol{margin:0;padding-left:18px;columns:2;column-gap:32px}
+.foot li{margin-bottom:8px;break-inside:avoid}
+.foot .end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){.foot .grid{grid-template-columns:1fr}.foot ol{columns:1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot .lg{background:var(--crema);border-radius:16px;padding:16px;display:inline-block}}
+:root[data-theme=dark] .foot .lg{background:var(--crema);border-radius:16px;padding:16px;display:inline-block}
+</style>
+<footer class="foot wrap">
+  <div class="grid">
+    <div>
+      <div class="lg"><img class="logo" src="img/katikil-vertical.png" width="200" alt="Katikil Estudio"></div>
+      <p style="margin-top:20px">Katikil Estudio es una editorial que cuenta historias de las culturas del Perú para nuevos lectores. Empieza en el norte, con Tacaynamo y la cultura chimú.</p>
+      <p>Proyecto de titulación de Giancarlo Asian Sánchez y Miguel Ángel Benites Gaitán, Escuela de Diseño y Comunicaciones de CIBERTEC. Trujillo, 2026. Ilustraciones del equipo.</p>
+    </div>
+    <div>
+      <h3>Fuentes</h3>
+      <ol>
+        <li>Crónica anónima de Trujillo (1604), publicada por R. Vargas Ugarte como «Relación de Taycanamo»; citada por F. Kauffmann Doig, <i>Manual de arqueología peruana</i>.</li>
+        <li>Gonzáles Mattos, J. L. (2001). Tesis de maestría, PUCP.</li>
+        <li>Tavera Vega, L. (s. f.). Arqueología del Perú, arqueologiadelperu.com.ar.</li>
+        <li>Huisa Dávila (2014).</li>
+        <li>Holm, O. «Una leyenda de migración». <i>Humanitas</i>, Universidad Central del Ecuador.</li>
+        <li><a href="https://whc.unesco.org/es/list/366">UNESCO. Zona arqueológica de Chan Chan, n.º 366.</a></li>
+        <li><a href="https://www.bcrp.gob.pe/docs/Proyeccion-Institucional/Museo/nacion-ancestral/cartilla-caballito-de-totora.pdf">BCRP, Museo Central. Cartilla «Caballito de totora».</a></li>
+        <li><a href="https://www.metmuseum.org/es/essays/ancient-andean-metalworking">The Met. La orfebrería andina antigua (900–1532 d. C.).</a></li>
+        <li><a href="https://museamos.cultura.pe/sites/default/files/publicaciones/pdf/catalogoperroperuano_2021.03.01.pdf">Ministerio de Cultura (2021). Catálogo «Perro peruano sin pelo».</a></li>
+        <li>Luis Fox, «Nación Chimú» (historieta), referencia de lectura.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="end"><span>La leyenda de Tacaynamo, Katikil Estudio</span><span>Para niñas y niños de 6 a 9 años y quienes leen con ellos</span></div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,96vw);width:100%}
+dialog::backdrop{background:#04150fe6}
+.lb{display:grid;gap:12px;color:var(--crema)}
+.lb img{border-radius:12px;width:100%;max-height:80vh;object-fit:contain}
+.lb .bar{display:flex;align-items:center;gap:10px}
+.lb .bar p{margin:0 auto 0 0;font-weight:600}
+.lb button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid #F1DAB666;background:transparent;color:var(--crema);font:600 15px Poppins,sans-serif;padding:0 16px;cursor:pointer}
+</style>
+<dialog id="lb" aria-label="Página ampliada">
+  <div class="lb">
+    <img id="lbimg" src="" alt="">
+    <div class="bar"><p id="lbt"></p><button id="lbp" aria-label="Página anterior">Anterior</button><button id="lbn" aria-label="Página siguiente">Siguiente</button><button id="lbc">Cerrar</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+  const imgs=["img/pag-03.jpg", "img/pag-04.jpg", "img/pag-05.jpg", "img/pag-06.jpg", "img/pag-07.jpg", "img/pag-08.jpg", "img/pag-09.jpg", "img/pag-10.jpg", "img/pag-11.jpg", "img/pag-12.jpg", "img/pag-13.jpg", "img/pag-14.jpg", "img/pag-15.jpg", "img/pag-16.jpg", "img/pag-17.jpg", "img/pag-18.jpg", "img/pag-19.jpg"], titles=["P\u00e1gina 1. Una tierra al otro lado del mar", "P\u00e1gina 2. La ofrenda y la noche en el mar", "P\u00e1gina 3. \u00a1Toc! La llegada", "P\u00e1gina 4. Un pueblo sin balsas", "P\u00e1gina 5. \u00bfUn forastero?", "P\u00e1gina 6. La ola", "P\u00e1gina 7. Muchas totoras juntas", "P\u00e1gina 8. Juntos hacemos m\u00e1s", "P\u00e1gina 9. \u00bfQuieres guiarnos?", "P\u00e1gina 10. \u00a1Chimor Capac!", "P\u00e1gina 11. La se\u00f1al de la luna", "P\u00e1gina 12. Adobe por adobe: Chan Chan", "P\u00e1gina 13. Cada uno con su oficio", "P\u00e1gina 14. Un pescado por una vasija", "P\u00e1gina 15. Gracias, luna", "P\u00e1gina 16. Pasaron muchos a\u00f1os", "P\u00e1gina 17. Tuki y Pipo en cer\u00e1mica"];
+  const box=document.getElementById('scenes'), btns=[...document.querySelectorAll('.fb')], scenes=[...document.querySelectorAll('.scene')];
+  function setF(f){
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+    box.className='wrap scenes'+(f?' f f-'+f:'');
+    scenes.forEach(s=>s.classList.toggle('off',!!f&&!s.dataset.seals.split(' ').includes(f)));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+  const dlg=document.getElementById('lb'), li=document.getElementById('lbimg'), lt=document.getElementById('lbt');
+  let cur=0;
+  function show(i){cur=(i+imgs.length)%imgs.length;li.src=imgs[cur];li.alt=titles[cur];lt.textContent=titles[cur];}
+  document.querySelectorAll('.pic').forEach(p=>p.addEventListener('click',()=>{show(+p.dataset.i);dlg.showModal();}));
+  document.getElementById('lbp').onclick=()=>show(cur-1);
+  document.getElementById('lbn').onclick=()=>show(cur+1);
+  document.getElementById('lbc').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+}
+</script>
+</body>
+</html>
